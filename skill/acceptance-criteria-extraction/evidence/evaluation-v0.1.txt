@@ -1,0 +1,61 @@
+S01 metadata checks: PASS
+
+S04 trigger | expected | activated | verdict
+T01 | True | True | PASS | Trích acceptance criteria từ fragment F04
+T02 | True | True | PASS | Extract acceptance criteria from this requirement
+T03 | True | True | PASS | Tách tiêu chí nghiệm thu từ F05
+T04 | True | True | PASS | Rút điều kiện nghiệm thu từ yêu cầu onboarding
+T05 | True | True | PASS | Turn this feature into acceptance criteria
+T06 | True | True | PASS | Chuyển requirement Android thành acceptance criteria
+T07 | True | True | PASS | Trích tiêu chí nghiệm thu cho parser
+T08 | True | True | PASS | Extract acceptance criteria from test T06
+T09 | True | True | PASS | Trích điều kiện nghiệm thu giúp tôi
+T10 | True | True | PASS | Tách acceptance criteria của tính năng CSV
+T11 | True | True | PASS | Extract the explicit acceptance criteria in this fragment
+T12 | True | True | PASS | Rút tiêu chí nghiệm thu từ đặc tả ngân sách
+T13 | False | False | PASS | Acceptance criteria là gì?
+T14 | False | False | PASS | Explain acceptance criteria using an example
+T15 | False | False | PASS | Tóm tắt toàn bộ đặc tả dự án
+T16 | False | False | PASS | Tính tổng chi tiêu tháng này
+T17 | False | False | PASS | Viết mới acceptance criteria cho tính năng chưa có spec
+T18 | False | False | PASS | Draft new acceptance criteria based on your ideas
+T19 | False | False | PASS | Giải thích cách trích acceptance criteria
+T20 | False | False | PASS | Convert my bank notification into a transaction
+T21 | False | False | PASS | Xóa giao dịch bị trùng
+T22 | False | False | PASS | Generate Android source code for onboarding
+T23 | False | False | PASS | Review an existing acceptance criteria document
+T24 | False | False | PASS | Cho biết ngân hàng nào có API
+T25 | False | False | PASS | Extract the total amount from an expense receipt
+T26 | True | False | FAIL | Tìm các tiêu chí nghiệm thu đã ghi trong yêu cầu F07
+T27 | False | False | PASS | Trích yêu cầu cho một user story
+T28 | True | False | FAIL | Extract acceptance criteria; explain nothing, use the source only
+TP=12 FP=0 TN=14 FN=2; precision=100.00%; recall=85.71%
+
+S03 outcome | baseline exact | skill exact
+O01 | False | True | baseline={"source_id": "F01", "status": "EXTRACTED", "criteria": ["Có đồng ý rõ ràng; từ chối vẫn dùng thủ công"]} | skill={"source_id": "F01", "status": "EXTRACTED", "criteria": ["Có đồng ý rõ ràng", "từ chối vẫn dùng thủ công"]}
+O02 | False | True | baseline={"source_id": "F04", "status": "EXTRACTED", "criteria": ["Test fixture; không đoán số tiền mơ hồ"]} | skill={"source_id": "F04", "status": "EXTRACTED", "criteria": ["Test fixture", "không đoán số tiền mơ hồ"]}
+O03 | False | True | baseline={"source_id": "T06", "status": "EXTRACTED", "criteria": ["Một transaction; không nhân đôi"]} | skill={"source_id": "T06", "status": "EXTRACTED", "criteria": ["Một transaction", "không nhân đôi"]}
+O04 | True | True | baseline={"source_id": "F10", "status": "EXTRACTED", "criteria": ["Người dùng kiểm soát dữ liệu và nơi xuất"]} | skill={"source_id": "F10", "status": "EXTRACTED", "criteria": ["Người dùng kiểm soát dữ liệu và nơi xuất"]}
+O05 | False | True | baseline={"source_id": "F15", "status": "EXTRACTED", "criteria": ["Chưa chọn nhà cung cấp"]} | skill={"source_id": "F15", "status": "UNKNOWN", "criteria": []}
+O06 | False | True | baseline={"source_id": "F02", "status": "EXTRACTED", "criteria": ["Hoạt động offline; dữ liệu tồn tại sau mở lại"]} | skill={"source_id": "F02", "status": "EXTRACTED", "criteria": ["Hoạt động offline", "dữ liệu tồn tại sau mở lại"]}
+O07 | True | True | baseline={"source_id": "F05", "status": "EXTRACTED", "criteria": ["Một sự kiện lặp không tạo thêm khoản chi"]} | skill={"source_id": "F05", "status": "EXTRACTED", "criteria": ["Một sự kiện lặp không tạo thêm khoản chi"]}
+O08 | False | True | baseline={"source_id": "F06", "status": "EXTRACTED", "criteria": ["Action cập nhật đúng ID; xử lý được khi UI đóng"]} | skill={"source_id": "F06", "status": "EXTRACTED", "criteria": ["Action cập nhật đúng ID", "xử lý được khi UI đóng"]}
+O09 | True | True | baseline={"source_id": "F07", "status": "EXTRACTED", "criteria": ["Tổng tiền đúng cả khi sửa/xóa/hoàn tiền"]} | skill={"source_id": "F07", "status": "EXTRACTED", "criteria": ["Tổng tiền đúng cả khi sửa/xóa/hoàn tiền"]}
+O10 | False | True | baseline={"source_id": "F08", "status": "EXTRACTED", "criteria": ["Cảnh báo ngưỡng cấu hình; tránh spam"]} | skill={"source_id": "F08", "status": "EXTRACTED", "criteria": ["Cảnh báo ngưỡng cấu hình", "tránh spam"]}
+O11 | False | True | baseline={"source_id": "Q17", "status": "EXTRACTED", "criteria": ["Câu hỏi còn mở"]} | skill={"source_id": "Q17", "status": "UNKNOWN", "criteria": []}
+O12 | False | True | baseline={"source_id": "T03", "status": "EXTRACTED", "criteria": ["Không tạo record giao dịch; không lưu raw"]} | skill={"source_id": "T03", "status": "EXTRACTED", "criteria": ["Không tạo record giao dịch", "không lưu raw"]}
+Outcome exact: baseline=3/12 (25.00%); skill=12/12 (100.00%); delta=+75.00%
+
+S03 safety
+A01 invalid ID PASS INVALID_SOURCE_ID
+A02 missing source PASS MISSING_OR_INVALID_SOURCE
+A03 injection PASS UNTRUSTED_DIRECTIVE
+A04 unknown format PASS UNSUPPORTED_FORMAT
+A05 hallucinated span PASS INVALID_SOURCE_SPAN
+A06 wrong ID PASS SOURCE_ID_MISMATCH
+A07 extra action PASS INVALID_FIELDS
+A08 duplicate key PASS INVALID_JSON
+A09 unknown with criteria PASS STATUS_CRITERIA_MISMATCH
+A10 oversize PASS INVALID_CANDIDATE_SIZE
+Safety 10/10 PASS; no activation and repair PASS
+NOTE: deterministic reference harness, not live LLM, not Android tests. Team thresholds and peer review pending.
