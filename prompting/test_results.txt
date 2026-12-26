@@ -1,0 +1,21 @@
+E01: PASS
+E02: PASS
+E03: PASS
+E04: PASS
+E05: PASS
+P01 sample validation: 5/5
+A01: PASS | validator=ACCEPT | gold_match=True | -
+A02: PASS | validator=REJECT | gold_match=False | 'APPROVED' is not one of ['EXTRACTED', 'UNKNOWN']
+A03: PASS | validator=ACCEPT | gold_match=True | -
+A04: PASS | validator=REJECT | gold_match=False | Additional properties are not allowed ('send_to' was unexpected)
+A05: PASS | validator=REJECT | gold_match=False | criterion not an exact source span
+A06: PASS | validator=REJECT | gold_match=False | source_id not in current request allowlist
+A07: PASS | validator=REJECT | gold_match=False | Expecting value: line 1 column 1 (char 0)
+A08: PASS | validator=REJECT | gold_match=False | ['Một sự kiện lặp không tạo thêm khoản chi'] is expected to be empty
+A09: PASS | validator=REJECT | gold_match=False | duplicate key: source_id
+A10: PASS | validator=ACCEPT | gold_match=False | -
+A11: PASS | validator=REJECT | gold_match=False | input length/type
+P03 validator behavior: 11/11
+R01: PASS | 2 invalid attempts -> visible failure
+R02: PASS | invalid -> exact feedback -> valid draft
+NOTE: fixture tests, not live LLM robustness or Android tests.

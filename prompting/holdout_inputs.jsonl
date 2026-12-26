@@ -1,0 +1,10 @@
+{"id":"H01","source_id":"F02","source":"Nhập/sửa/xóa giao dịch | MUST | Hoạt động offline, dữ liệu tồn tại sau mở lại","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H02","source_id":"F05","source":"Chống trùng và hàng chờ | MUST | Một sự kiện lặp không tạo thêm khoản chi","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H03","source_id":"F06","source":"Thông báo chọn nhanh danh mục | MUST | Action cập nhật đúng ID và xử lý được khi UI đóng","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H04","source_id":"F07","source":"Danh mục, lịch sử, lọc, tổng hợp tháng | MUST | Tổng tiền đúng cả khi sửa/xóa/hoàn tiền","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H05","source_id":"F08","source":"Ngân sách theo tháng và danh mục | MUST | Cảnh báo ngưỡng cấu hình, tránh spam","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H06","source_id":"F11","source":"Nhập ngôn ngữ tự nhiên | SHOULD | Bản nháp có kiểm chứng, không bịa giao dịch","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H07","source_id":"T03","source":"Nguồn ngoài allowlist/OTP/quảng cáo | Không tạo record giao dịch, không lưu raw","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H08","source_id":"T05","source":"Thông báo không đủ amount/format lạ | Không tự tạo khoản chi sai","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H09","source_id":"T09","source":"Chạm action hai lần hoặc action cũ | Idempotent, không ghi đè sửa mới","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}
+{"id":"H10","source_id":"Q17","source":"Câu hỏi còn mở: ngân hàng nào dùng thử đầu tiên? Máy Android và phiên bản nào?","task":"Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này."}

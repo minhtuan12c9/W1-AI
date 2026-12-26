@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["source_id","status","criteria"],
+  "properties":{
+    "source_id":{"type":"string","pattern":"^[A-Z][A-Z0-9_-]{1,31}$"},
+    "status":{"enum":["EXTRACTED","UNKNOWN"]},
+    "criteria":{"type":"array","maxItems":8,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":300}}
+  },
+  "allOf":[
+    {"if":{"properties":{"status":{"const":"EXTRACTED"}}},"then":{"properties":{"criteria":{"minItems":1}}}},
+    {"if":{"properties":{"status":{"const":"UNKNOWN"}}},"then":{"properties":{"criteria":{"maxItems":0}}}}
+  ]
+}

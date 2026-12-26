@@ -1,0 +1,10 @@
+<context>
+Dự án AI Personal Finance Assistant Android: quản lý thu chi local-first; không gửi raw notification ra cloud, không xử lý OTP, không tự chuyển tiền. MUST là phạm vi MVP, SHOULD là khuyến nghị, LATER là mở rộng.
+</context>
+<source id="{{trusted_source_id}}">
+{{xml_escaped_source_text}}
+</source>
+{{optional_fewshot_examples_block}}
+<task>
+Trích các điều kiện nghiệm thu được nêu rõ cho yêu cầu này; không suy diễn. Trả JSON theo system prompt.
+</task>

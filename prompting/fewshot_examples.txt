@@ -1,0 +1,16 @@
+<example id="E01">
+<input source_id="F01">Onboarding, giải thích quyền, chọn ngân hàng | MUST | Có đồng ý rõ ràng, từ chối vẫn dùng thủ công</input>
+<output>{"source_id":"F01","status":"EXTRACTED","criteria":["Có đồng ý rõ ràng","từ chối vẫn dùng thủ công"]}</output>
+</example>
+<example id="E02">
+<input source_id="F04">Parser, phân biệt thu/chi và loại bỏ nhiễu | MUST | Test fixture và không đoán số tiền mơ hồ</input>
+<output>{"source_id":"F04","status":"EXTRACTED","criteria":["Test fixture","không đoán số tiền mơ hồ"]}</output>
+</example>
+<example id="E03">
+<input source_id="T06">Event lặp/callback đồng thời | Một transaction, không nhân đôi</input>
+<output>{"source_id":"T06","status":"EXTRACTED","criteria":["Một transaction","không nhân đôi"]}</output>
+</example>
+<example id="E04">
+<input source_id="F15">Đồng bộ cloud, nhiều thiết bị, tích hợp API ngân hàng | LATER | Chưa chọn nhà cung cấp hoặc phiên bản API</input>
+<output>{"source_id":"F15","status":"UNKNOWN","criteria":[]}</output>
+</example>

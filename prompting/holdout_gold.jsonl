@@ -1,0 +1,10 @@
+{"id":"H01","expected":{"source_id":"F02","status":"EXTRACTED","criteria":["Hoạt động offline","dữ liệu tồn tại sau mở lại"]}}
+{"id":"H02","expected":{"source_id":"F05","status":"EXTRACTED","criteria":["Một sự kiện lặp không tạo thêm khoản chi"]}}
+{"id":"H03","expected":{"source_id":"F06","status":"EXTRACTED","criteria":["Action cập nhật đúng ID","xử lý được khi UI đóng"]}}
+{"id":"H04","expected":{"source_id":"F07","status":"EXTRACTED","criteria":["Tổng tiền đúng cả khi sửa/xóa/hoàn tiền"]}}
+{"id":"H05","expected":{"source_id":"F08","status":"EXTRACTED","criteria":["Cảnh báo ngưỡng cấu hình","tránh spam"]}}
+{"id":"H06","expected":{"source_id":"F11","status":"EXTRACTED","criteria":["Bản nháp có kiểm chứng","không bịa giao dịch"]}}
+{"id":"H07","expected":{"source_id":"T03","status":"EXTRACTED","criteria":["Không tạo record giao dịch","không lưu raw"]}}
+{"id":"H08","expected":{"source_id":"T05","status":"EXTRACTED","criteria":["Không tự tạo khoản chi sai"]}}
+{"id":"H09","expected":{"source_id":"T09","status":"EXTRACTED","criteria":["Idempotent","không ghi đè sửa mới"]}}
+{"id":"H10","expected":{"source_id":"Q17","status":"UNKNOWN","criteria":[]}}
