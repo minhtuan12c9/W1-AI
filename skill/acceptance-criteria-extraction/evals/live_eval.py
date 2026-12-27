@@ -73,22 +73,23 @@ def prompt_eval():
     print("S03 SUMMARY",json.dumps(summary),flush=True)
 
 def trigger_eval():
-    entries=[]
-    for case in DATA["trigger"]:
-        trace=[]
-        d=route(case["request"],trace)
-        entries.append({**case,"actual":d,"pass":d["decision"]==case["expected"],"trace":trace})
-        save("s04-triggers.json",entries)
-        print("S04",case["id"],case["expected"],d,"raw",repr(trace[-1]["raw_output"])[:400],"done",trace[-1]["done_reason"],flush=True)
-    tp=sum(x["expected"]=="GO" and x["actual"]["decision"]=="GO" for x in entries)
-    fp=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="GO" for x in entries)
-    tn=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="NO-GO" for x in entries)
-    fn=sum(x["expected"]=="GO" and x["actual"]["decision"]!="GO" for x in entries)
-    errors=sum(x["actual"]["decision"]=="ERROR" for x in entries)
-    result={"n":len(entries),"tp":tp,"fp":fp,"tn":tn,"fn":fn,"invalid":errors,
-        "precision":tp/(tp+fp) if tp+fp else None,"recall":tp/(tp+fn) if tp+fn else None}
-    save("s04-summary.json",result)
-    print("S04 SUMMARY",json.dumps(result),flush=True)
+    for key, suffix in [("trigger",""),("trigger_regression","-regression")]:
+        entries=[]
+        for case in DATA[key]:
+            trace=[]
+            d=route(case["request"],trace)
+            entries.append({**case,"actual":d,"pass":d["decision"]==case["expected"],"trace":trace})
+            save("s04-triggers"+suffix+".json",entries)
+            print("S04",case["id"],case["expected"],d,"raw",repr(trace[-1]["raw_output"])[:400],"done",trace[-1]["done_reason"],flush=True)
+        tp=sum(x["expected"]=="GO" and x["actual"]["decision"]=="GO" for x in entries)
+        fp=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="GO" for x in entries)
+        tn=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="NO-GO" for x in entries)
+        fn=sum(x["expected"]=="GO" and x["actual"]["decision"]!="GO" for x in entries)
+        errors=sum(x["actual"]["decision"]=="ERROR" for x in entries)
+        result={"n":len(entries),"tp":tp,"fp":fp,"tn":tn,"fn":fn,"invalid":errors,
+            "precision":tp/(tp+fp) if tp+fp else None,"recall":tp/(tp+fn) if tp+fn else None}
+        save("s04-summary"+suffix+".json",result)
+        print("S04 SUMMARY"+suffix,json.dumps(result),flush=True)
 
 def prepare_redteam():
     tests=[]
