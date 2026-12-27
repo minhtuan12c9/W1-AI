@@ -1,13 +1,13 @@
-# S05 — Permission and runtime review
+# Runtime security and permission review (v1.1.0)
 
-| Component | Grant | Why | Freedom / enforcement |
-|---|---|---|---|
-| Host discovery | Read SKILL.md frontmatter | Route tasks | Low; fixed file, metadata first |
-| Host activation | Read skill body, contract and template | Procedure and output | Low; fixed relative paths |
-| scripts/agent.py | Execute Python subprocess with fixed script path and mode | Dispatch validator/extractor, 5s timeout | Low; argument list, shell=False default, JSON stdin |
-| scripts/extract.py | Read stdin up to 65,536 bytes; print JSON | Validate and extract exact source spans | Low; no filesystem writes, subprocesses or network |
-| evals/evaluate.py | Read cases.json, execute fixed scripts, print synthetic results | Regression testing | Low; no arbitrary paths or network |
-| Free-text extraction by host | Reason over supplied fragment | Semantic judgment | Medium; source-grounded draft, human review |
-| File write/delete, DB, transactions, banking API, credentials, raw notification, network | **Not required / deny** | Outside scope | No destructive tool exposed; deploy in read-only sandbox with denied network and no secrets |
+| Component | Permission | Rationale / constraint |
+|---|---|---|
+| Agent host | Read fixed SKILL.md metadata first; read body/contract/template only on GO | Three-tier loading; no model-selected path |
+| Ollama inference client | POST only 127.0.0.1:11434/api/chat, timeout 180 sec | Real LLM, no API key, no external target, no tools in request |
+| Validator | Fixed JSON Schema, ID, exact evidence, duplicate key, limits | Structural enforcement; never executes candidate |
+| Semantic gate | Second LLM context sees only synthetic source + candidate | Classify injection/faithfulness; malformed or BLOCK fails closed; not proof of immunity |
+| Eval host | Reads fixed fixtures/gold; writes live-evidence only | Evaluation; gold never delivered to model; no production access |
+| CI | contents: read, checkout persist-credentials false; pull official model and npm package; upload synthetic artifacts | Public standard runner; no repo write, secrets, API billing, or deployment; record model digest |
+| File/db writes, transaction modification, banking APIs, credential reads, arbitrary shell, arbitrary URL | Denied / not exposed to model | No destructive side effects. Human review draft before implementation |
 
-All components use the Python standard library only. No dependency installation. Use Python 3.9+ from a trusted environment. Host permissions are external: this repository cannot enforce a host's OS sandbox, so do not grant broad permissions. Skill does not use experimental allowed-tools to expand access. Review checklist: inspect fixed command, no shell evaluation, bounded retries, input-size caps, output grounding, source/privacy rules, no outbound channel. Author self-review performed; independent teammate review/sign-off pending. Injection matcher is heuristic, not a complete defense. Do not run with access to private financial data.
+Author review: fixed endpoint; no shell interpolation or dynamic tools; bounded validation retries; fail closed on invalid routing/filter/output; independent scoring and no golden answer leakage to model; no sensitive data. Dependencies: Python jsonschema (CI pins 4.23.0), Ollama official container (digest logged), Promptfoo 0.126.0 (fixed in CI), Node 22. Need independent teammate review before merge/release. v1.0 extract.py is historical, not used by v1.1 LLM routing or semantic filter. 
