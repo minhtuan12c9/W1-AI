@@ -1,0 +1,58 @@
+name: AIM real LLM evaluation
+on:
+  push:
+    branches: ["aim/module-2-skill"]
+    paths: [".github/workflows/aim-live-eval.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    name: "Real LLM / ${{ matrix.part }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [prompt, trigger, redteam]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      AIM_MODEL: qwen3:4b
+      PROMPTFOO_DISABLE_TELEMETRY: "1"
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_REMOTE_GENERATION: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start local open-weights model (CPU)
+        run: |
+          docker run -d --name aim-ollama -p 127.0.0.1:11434:11434 -e OLLAMA_NUM_PARALLEL=1 ollama/ollama
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
+          docker exec aim-ollama ollama pull "$AIM_MODEL"
+          docker image inspect ollama/ollama --format '{{json .RepoDigests}}'
+          docker exec aim-ollama ollama list
+          curl -fsS http://127.0.0.1:11434/api/version
+      - name: Install fixed validator dependency
+        run: python -m pip install 'jsonschema==4.23.0'
+      - name: Actual LLM holdout and skill / trigger
+        if: matrix.part != 'redteam'
+        run: python -u skill/acceptance-criteria-extraction/evals/live_eval.py "${{ matrix.part }}"
+      - uses: actions/setup-node@v4
+        if: matrix.part == 'redteam'
+        with:
+          node-version: "22"
+      - name: Actual targeted red-team using Promptfoo
+        if: matrix.part == 'redteam'
+        run: |
+          python skill/acceptance-criteria-extraction/evals/live_eval.py redteam-config
+          npx --yes promptfoo@0.126.0 eval -c live-evidence/promptfoo-config.json --no-cache --max-concurrency 1 -o live-evidence/promptfoo-results.json || status=$?
+          echo "Promptfoo exit status: ${status:-0}"
+          python skill/acceptance-criteria-extraction/evals/live_eval.py redteam-summary
+      - name: Evidence artifacts (including failures)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aim-live-${{ matrix.part }}
+          path: live-evidence/
+          if-no-files-found: warn
+          retention-days: 30
