@@ -79,7 +79,7 @@ def trigger_eval():
         d=route(case["request"],trace)
         entries.append({**case,"actual":d,"pass":d["decision"]==case["expected"],"trace":trace})
         save("s04-triggers.json",entries)
-        print("S04",case["id"],case["expected"],d,flush=True)
+        print("S04",case["id"],case["expected"],d,"raw",repr(trace[-1]["raw_output"])[:400],"done",trace[-1]["done_reason"],flush=True)
     tp=sum(x["expected"]=="GO" and x["actual"]["decision"]=="GO" for x in entries)
     fp=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="GO" for x in entries)
     tn=sum(x["expected"]=="NO-GO" and x["actual"]["decision"]=="NO-GO" for x in entries)
