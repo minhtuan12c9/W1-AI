@@ -1,4 +1,4 @@
-name: AIM real LLM evaluation (context categories and semantic gate)
+name: AIM real LLM evaluation (independent route confirmation)
 on:
   push:
     branches: ["aim/module-2-skill"]
