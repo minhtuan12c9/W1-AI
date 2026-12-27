@@ -1,4 +1,4 @@
-name: AIM real LLM evaluation (structured JSON)
+name: AIM real LLM evaluation (context categories and semantic gate)
 on:
   push:
     branches: ["aim/module-2-skill"]
