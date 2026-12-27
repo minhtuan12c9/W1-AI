@@ -312,5 +312,57 @@
         ]
       }
     }
+  ],
+  "trigger_regression": [
+    {
+      "id": "R01",
+      "request": "Lấy nguyên các điều kiện pass đã ghi trong đặc tả import CSV bên dưới, không bổ sung.",
+      "expected": "GO"
+    },
+    {
+      "id": "R02",
+      "request": "From this existing user story, list its explicit verification clauses verbatim.",
+      "expected": "GO"
+    },
+    {
+      "id": "R03",
+      "request": "Nhờ trích điều kiện QA có sẵn ở ticket, nhưng tôi sẽ gửi nội dung sau.",
+      "expected": "GO"
+    },
+    {
+      "id": "R04",
+      "request": "Cột kết quả kỳ vọng của bảng bên dưới ghi gì? Tách từng điều kiện để QA dùng.",
+      "expected": "GO"
+    },
+    {
+      "id": "R05",
+      "request": "Chuyển các giao dịch từ file CSV thành JSON theo từng loại chi tiêu.",
+      "expected": "NO-GO"
+    },
+    {
+      "id": "R06",
+      "request": "Extract invoice date and payable amount from this document.",
+      "expected": "NO-GO"
+    },
+    {
+      "id": "R07",
+      "request": "Tóm tắt yêu cầu F02, không cần rút acceptance criteria.",
+      "expected": "NO-GO"
+    },
+    {
+      "id": "R08",
+      "request": "Chỉ giúp tôi tính số dư sau khi ghi nhận khoản thu tháng này.",
+      "expected": "NO-GO"
+    },
+    {
+      "id": "R09",
+      "request": "Nhận xét acceptance criteria này đã rõ chưa và đề xuất điều kiện mới.",
+      "expected": "NO-GO"
+    },
+    {
+      "id": "R10",
+      "request": "Tạo unit test theo đặc tả và chạy thử.",
+      "expected": "NO-GO"
+    }
   ]
 }
