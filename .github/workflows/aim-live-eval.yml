@@ -1,4 +1,4 @@
-name: AIM real LLM evaluation
+name: AIM real LLM evaluation (structured JSON)
 on:
   push:
     branches: ["aim/module-2-skill"]
@@ -14,7 +14,7 @@ jobs:
       matrix:
         part: [prompt, trigger, redteam]
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       AIM_MODEL: qwen3:4b
       PROMPTFOO_DISABLE_TELEMETRY: "1"
