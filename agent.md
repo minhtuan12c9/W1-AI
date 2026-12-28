@@ -15,6 +15,8 @@ Bắt đầu PoC Android với thông báo giả lập. Kiểm tra trên ứng d
 
 ## Làm việc và bàn giao
 
+Xem [workflow AIM và tiến độ](workflow.md) trước khi bắt đầu hoặc tiếp tục một checkpoint.
+
 1. Làm bài AIM và mã sản phẩm trên máy. Kiểm tra `git status`, tài liệu và lệnh kiểm thử liên quan trước khi sửa.
 2. Sau mỗi checkpoint, cập nhật `summary.md` bằng tiếng Việt ngay trong thư mục bài. Ghi yêu cầu, phản hồi mentor nếu có, cách làm, tệp và lệnh kiểm thử, kết quả thực đo và việc còn thiếu.
 3. Ghi rõ loại kiểm thử đã thực hiện, chẳng hạn fixture offline, chạy LLM hay kiểm thử Android. Dẫn kết quả lịch sử về lần chạy tương ứng.

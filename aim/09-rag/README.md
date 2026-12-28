@@ -4,3 +4,5 @@ Các thư mục checkpoint đã được chuẩn bị. Bài tập chưa triển 
 
 - [R01 Retrieval pipeline](R01/README.md)
 - [R02 Groundedness evaluation](R02/README.md)
+
+Xem [yêu cầu chung và đề từng checkpoint](requirements.md).

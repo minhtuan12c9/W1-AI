@@ -10,3 +10,5 @@ Các thư mục checkpoint đã được chuẩn bị. Bài tập chưa triển 
 - [A06 Guardrails, hooks, permissions & human-in-the-loop](A06/README.md)
 - [A07 Subagents](A07/README.md)
 - [A08 Observability & failure modes](A08/README.md)
+
+Xem [yêu cầu chung và đề từng checkpoint](requirements.md).

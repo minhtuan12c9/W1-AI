@@ -1,5 +1,7 @@
 # AIM Training — Module Skill
 
+Xem [yêu cầu chung và đề từng checkpoint](requirements.md).
+
 Bài thực hành đóng gói quy trình trích xuất tiêu chí nghiệm thu của dự án Android thành skill `acceptance-criteria-extraction`. Các checkpoint dùng chung một bộ skill để giữ đúng cấu trúc thư mục và chỉ có một nơi cập nhật script.
 
 | Checkpoint | Nội dung review |

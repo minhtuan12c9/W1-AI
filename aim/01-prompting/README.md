@@ -1,5 +1,7 @@
 # AIM Training — Module 1: Prompting
 
+Xem [yêu cầu chung và đề từng checkpoint](requirements.md).
+
 > Bản sửa ngày 27/12/2026 có kết quả chạy P02 và P03 bằng Qwen3:4B trên GitHub Actions. Báo cáo gồm output từng ca, bảng so sánh và trace. Các số liệu kiểm tra validator offline bên dưới đo hành vi của validator. [Báo cáo thực thi LLM](../02-skill/shared/acceptance-criteria-extraction/evidence/live-review.md)
 
 **Project:** AI Personal Finance Assistant (Android, Vietnamese/VND)  

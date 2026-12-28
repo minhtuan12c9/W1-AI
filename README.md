@@ -15,6 +15,8 @@ Dự án trợ lý quản lý chi tiêu cá nhân trên Android cho người dù
 
 Mở [agent.md](agent.md) để xem phạm vi sản phẩm và quy trình review trên máy. Các bài AIM có `summary.md` dẫn tới phần đã làm, minh chứng và giới hạn của kiểm thử. Hai thư mục `source` hiện có tài liệu định phạm vi. Mã Android và bản APK thuộc giai đoạn triển khai tiếp theo.
 
+Với bài AIM, bắt đầu từ [workflow.md](workflow.md) để xem tiến độ, yêu cầu theo module và quy trình viết tóm tắt sau mỗi checkpoint.
+
 ## Chạy kiểm thử validator trên Windows
 
 Từ thư mục gốc, dùng Python 3 và chạy các lệnh sau trong PowerShell.
