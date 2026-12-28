@@ -1,0 +1,12 @@
+REFERENCE AGENT DEMO | synthetic fixture | deterministic, not native LLM
+User: Trích acceptance criteria từ fragment F04
+Test deliberately supplies malformed first candidate to exercise repair.
+TIER 1 metadata: acceptance-criteria-extraction (description only for routing)
+SKILL ACTIVATED: acceptance-criteria-extraction
+TIER 2 loaded SKILL.md
+TIER 3 loaded contract.md and output.json on demand
+TOOL extract.py extract -> OK
+TOOL validate round 1/3 -> INVALID_JSON
+FIX using original trusted fragment; candidate changed
+TOOL validate round 2/3 -> OK
+RESULT: {"source_id": "F04", "status": "EXTRACTED", "criteria": ["Test fixture", "không đoán số tiền mơ hồ"]}

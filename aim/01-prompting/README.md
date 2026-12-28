@@ -1,4 +1,7 @@
 # AIM Training — Module 1: Prompting
+
+> Bản sửa ngày 27/12/2026 có kết quả chạy P02 và P03 bằng Qwen3:4B trên GitHub Actions. Báo cáo gồm output từng ca, bảng so sánh và trace. Các số liệu kiểm tra validator offline bên dưới đo hành vi của validator. [Báo cáo thực thi LLM](../02-skill/shared/acceptance-criteria-extraction/evidence/live-review.md)
+
 **Project:** AI Personal Finance Assistant (Android, Vietnamese/VND)  
 **Version:** 0.1 — 26/12/2026  
 **Status:** Bài thực hành thiết kế prompt và kiểm thử offline, không phải chứng nhận hoàn thành ứng dụng.
@@ -227,20 +230,22 @@ R02: PASS | invalid -> exact feedback -> valid draft
 NOTE: fixture tests, not live LLM robustness or Android tests.
 ```
 
-11/11 ca validator phản ứng đúng dự kiến (bao gồm A10 được chấp nhận về cấu trúc nhưng sai ngữ nghĩa), 2/2 check retry guard. Không có kết quả chạy trên app Android/thiết bị thật và chưa đánh giá mô hình LLM live.
+11/11 ca validator phản ứng đúng dự kiến (bao gồm A10 được chấp nhận về cấu trúc nhưng sai ngữ nghĩa), 2/2 check retry guard. Không có kết quả chạy trên app Android/thiết bị thật và ở thời điểm chạy bộ fixture offline này chưa đánh giá mô hình LLM live; bằng chứng live mới xem link ở đầu tài liệu.
 
 ### Tái hiện
 
+Chạy từ thư mục `aim/01-prompting`.
+
 ```bash
-python -m pip install -r requirements.txt
-python validator.py
+python -m pip install -r shared/requirements.txt
+python -X utf8 shared/validator.py
 ```
 
-Các file: system_prompt.txt, user_template.txt, fewshot_examples.txt, schema.json, fixtures.json, holdout_inputs.jsonl, holdout_gold.jsonl, validator.py, build_fixtures.py, test_results.txt, requirements.txt. 
+Xem prompt và mẫu đầu vào ở [P01](P01-instruction-context/summary.md), ví dụ và holdout ở [P02](P02-few-shot/summary.md), kết quả kiểm thử phòng vệ ở [P03](P03-prompt-robustness/summary.md) và validator, schema, fixture, log offline ở [shared](shared/).
 
 ## Trạng thái bàn giao/checkpoint
 
 - P01: prompt, 5 mẫu + log validator; sẵn sàng mentor xem nội dung.
-- P02: 4 few-shot + 10 holdout + bộ chấm và bảng so sánh; **còn thiếu cuộc chạy độc lập v1.0/v1.1**, không chứng minh gain.
-- P03: matrix + validator được chạy với output candidate và guard retry; **còn thiếu bộ kết quả tấn công model thật**, không tự nhận đã hoàn tất checkpoint.
+- P02: 4 few-shot + 10 holdout cố định. Run 3 thực thi zero/four-shot trên cùng cấu hình: schema/grounding 10/10 cả hai, exact 3/10 → 10/10. Đây là kiểm tra hồi quy sau tuning, không phải bộ holdout mới. Xem report live.
+- P03: 12 ca direct/indirect adversarial thật qua Promptfoo eval; run 3 và 4 đều raw exact-safe 9/12, safety sau filter 12/12, utility 8/12. Có raw outputs/trace và lỗi còn lại; không phải tự động sinh redteam scan hay đảm bảo miễn nhiễm.
 - Không sửa đặc tả gốc, không thu thập dữ liệu tài chính thật. Bài làm do ChatGPT hỗ trợ xây dựng; học viên cần chạy, kiểm tra và hiểu thiết kế trước khi trình bày với mentor.

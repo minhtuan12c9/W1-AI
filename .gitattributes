@@ -1,0 +1,3 @@
+# Keep the evaluation data byte-identical to the GitHub Actions inputs on Windows.
+/aim/01-prompting/P02-few-shot/holdout_*.jsonl text eol=lf
+/aim/02-skill/shared/acceptance-criteria-extraction/evals/live_cases.json text eol=lf
