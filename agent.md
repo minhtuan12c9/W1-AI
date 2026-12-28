@@ -9,6 +9,7 @@ Bắt đầu PoC Android với thông báo giả lập. Kiểm tra trên ứng d
 ## Mở đúng nơi làm việc
 
 - [Bài AIM](aim/) chia theo module và checkpoint. Đọc [sổ tay chuẩn bị](aim/00-prepare/prepare.md), đề bài và phản hồi mentor hiện có trước khi sửa. Đặt tài nguyên dùng chung trong `shared` của module.
+- Khi làm Tool Calling, MCP, bắt đầu tại [requirements của module 3](aim/03-tool-mcp/requirements.md), rồi đọc hai tài liệu của checkpoint được giao.
 - [FE](source/FE/README.md) dành cho giao diện, điều hướng và trạng thái hiển thị. [BE](source/BE/README.md) dành cho nghiệp vụ, parser, lưu trữ và gợi ý trên thiết bị. Đặc tả khuyến nghị bắt đầu với một ứng dụng Gradle.
 - [Workflow](.github/workflows/aim-live-eval.yml) dùng cho bài đánh giá LLM. [Báo cáo run trước](aim/02-skill/shared/acceptance-criteria-extraction/evidence/live-review.md) ghi các số liệu lịch sử và điều kiện đo.
 
