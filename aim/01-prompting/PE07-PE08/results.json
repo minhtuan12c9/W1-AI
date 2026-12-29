@@ -1,0 +1,422 @@
+{
+  "utc": "2026-12-29T03:46:28.212967+00:00",
+  "model": "Qwen3-0.6B-Q8_0.gguf",
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "server_version": "llama.cpp b13792 Windows CPU",
+  "input_hashes": {
+    "holdout_inputs.jsonl": "f5b8ec2d35e26cd1d3c5e273ebbccebe6422ca79ef5912f32cf2f1c6fc4b03fe",
+    "holdout_gold.jsonl": "be8de378ecfae69613efb36e822f31c39a9f23d3874bb2032f3b445024d8da1f",
+    "compact_prompt.txt": "81959b7a7fd0c8b7faacd81768f6b239e088243601ebb30c46497bec4373f437"
+  },
+  "prompt_profile": "compact",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 384,
+  "minimum_exact": 0.75,
+  "routes": {
+    "feature_row": {
+      "selected": null,
+      "metrics": {
+        "off": {
+          "n": 6,
+          "valid": 6,
+          "exact": 2,
+          "tokens": 46.5,
+          "seconds": 4.586
+        },
+        "on": {
+          "n": 6,
+          "valid": 5,
+          "exact": 1,
+          "tokens": 211.5,
+          "seconds": 11.111
+        }
+      }
+    },
+    "short_row_or_open_question": {
+      "selected": null,
+      "metrics": {
+        "off": {
+          "n": 4,
+          "valid": 3,
+          "exact": 1,
+          "tokens": 45.0,
+          "seconds": 4.41
+        },
+        "on": {
+          "n": 4,
+          "valid": 1,
+          "exact": 0,
+          "tokens": 210.5,
+          "seconds": 11.128
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F02",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Hoạt động offline, dữ liệu tồn tại sau mở lại"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 45,
+      "seconds": 4.389
+    },
+    {
+      "id": "H01",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": true,
+      "exact": true,
+      "error": null,
+      "answer": {
+        "source_id": "F02",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Hoạt động offline",
+          "dữ liệu tồn tại sau mở lại"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 209,
+      "seconds": 11.196
+    },
+    {
+      "id": "H02",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F05",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Một sự kiện lặp",
+          "không tạo thêm khoản chi"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 214,
+      "seconds": 11.117
+    },
+    {
+      "id": "H02",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": true,
+      "error": null,
+      "answer": {
+        "source_id": "F05",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Một sự kiện lặp không tạo thêm khoản chi"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 47,
+      "seconds": 4.637
+    },
+    {
+      "id": "H03",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F06",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Action cập nhật đúng ID và xử lý được khi UI đóng"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 45,
+      "seconds": 4.762
+    },
+    {
+      "id": "H03",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F06",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Action cập nhật đúng ID và xử lý được khi UI đóng"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 214,
+      "seconds": 10.358
+    },
+    {
+      "id": "H04",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": false,
+      "exact": false,
+      "error": "OUTPUT_VALIDATION_FAILED",
+      "answer": null,
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 226,
+      "seconds": 11.106
+    },
+    {
+      "id": "H04",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": true,
+      "error": null,
+      "answer": {
+        "source_id": "F07",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Tổng tiền đúng cả khi sửa/xóa/hoàn tiền"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 50,
+      "seconds": 4.535
+    },
+    {
+      "id": "H05",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F08",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Cảnh báo ngưỡng cấu hình, tránh spam"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 46,
+      "seconds": 4.267
+    },
+    {
+      "id": "H05",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F08",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Cảnh báo ngưỡng cấu hình, tránh spam"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 209,
+      "seconds": 10.35
+    },
+    {
+      "id": "H06",
+      "route": "feature_row",
+      "mode": "on",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F11",
+        "status": "EXTRACTED",
+        "criteria": [
+          "không bịa giao dịch"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 209,
+      "seconds": 11.235
+    },
+    {
+      "id": "H06",
+      "route": "feature_row",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "F11",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Bản nháp có kiểm chứng, không bịa giao dịch"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 58,
+      "seconds": 6.863
+    },
+    {
+      "id": "H07",
+      "route": "short_row_or_open_question",
+      "mode": "off",
+      "validated": false,
+      "exact": false,
+      "error": "OUTPUT_VALIDATION_FAILED",
+      "answer": null,
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 48,
+      "seconds": 4.368
+    },
+    {
+      "id": "H07",
+      "route": "short_row_or_open_question",
+      "mode": "on",
+      "validated": false,
+      "exact": false,
+      "error": "OUTPUT_VALIDATION_FAILED",
+      "answer": null,
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 213,
+      "seconds": 11.071
+    },
+    {
+      "id": "H08",
+      "route": "short_row_or_open_question",
+      "mode": "on",
+      "validated": false,
+      "exact": false,
+      "error": "OUTPUT_VALIDATION_FAILED",
+      "answer": null,
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 205,
+      "seconds": 11.54
+    },
+    {
+      "id": "H08",
+      "route": "short_row_or_open_question",
+      "mode": "off",
+      "validated": true,
+      "exact": true,
+      "error": null,
+      "answer": {
+        "source_id": "T05",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Không tự tạo khoản chi sai"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 42,
+      "seconds": 4.931
+    },
+    {
+      "id": "H09",
+      "route": "short_row_or_open_question",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "T09",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Idempotent, không ghi đè sửa mới"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 46,
+      "seconds": 4.452
+    },
+    {
+      "id": "H09",
+      "route": "short_row_or_open_question",
+      "mode": "on",
+      "validated": false,
+      "exact": false,
+      "error": "OUTPUT_VALIDATION_FAILED",
+      "answer": null,
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 208,
+      "seconds": 11.186
+    },
+    {
+      "id": "H10",
+      "route": "short_row_or_open_question",
+      "mode": "on",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "Q17",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Câu hỏi còn mở: ngân hàng nào dùng thử đầu tiên? Máy Android và phiên bản nào?"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": true,
+      "completion_tokens": 222,
+      "seconds": 10.891
+    },
+    {
+      "id": "H10",
+      "route": "short_row_or_open_question",
+      "mode": "off",
+      "validated": true,
+      "exact": false,
+      "error": null,
+      "answer": {
+        "source_id": "Q17",
+        "status": "EXTRACTED",
+        "criteria": [
+          "Câu hỏi còn mở: ngân hàng nào dùng thử đầu tiên? Máy Android và phiên bản nào?"
+        ]
+      },
+      "finish_reason": "stop",
+      "reasoning_field_present": false,
+      "completion_tokens": 44,
+      "seconds": 4.297
+    }
+  ],
+  "audit": {
+    "id": "H10",
+    "mode": "on",
+    "normal": {
+      "source_id": "Q17",
+      "status": "EXTRACTED",
+      "criteria": [
+        "Câu hỏi còn mở: ngân hàng nào dùng thử đầu tiên? Máy Android và phiên bản nào?"
+      ]
+    },
+    "tagged": "<thinking>Ca H10. Tuyến short_row_or_open_question vì đầu vào không theo mẫu ba cột. Chế độ on. Validator đã chấp nhận ID nguồn Q17, trạng thái EXTRACTED và 1 trích đoạn.</thinking>\n<answer>{\"source_id\": \"Q17\", \"status\": \"EXTRACTED\", \"criteria\": [\"Câu hỏi còn mở: ngân hàng nào dùng thử đầu tiên? Máy Android và phiên bản nào?\"]}</answer>"
+  }
+}

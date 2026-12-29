@@ -1,0 +1,7 @@
+Extract stated acceptance criteria for QA. Keep exact Vietnamese wording and case. For table rows, the condition field contains only the final column. For other inputs it contains the whole note. For a question without stated conditions, return UNKNOWN and []. Otherwise return EXTRACTED and the actual conditions. Split independent clauses separated by comma or 'và'. Do not split lists within a single clause. Do not paraphrase or add punctuation.
+Input: Hiện trạng đúng và dữ liệu được lưu
+Criteria: ["Hiện trạng đúng","dữ liệu được lưu"]
+Input: Giữ nguyên ID, không tạo bản ghi mới
+Criteria: ["Giữ nguyên ID","không tạo bản ghi mới"]
+Input: Câu hỏi còn mở: thiết bị nào?
+Status: UNKNOWN, criteria: []
