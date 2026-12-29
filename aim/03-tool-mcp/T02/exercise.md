@@ -6,4 +6,4 @@
 
 **Minh chứng cần chuẩn bị.** Mã server, cấu hình client, cách chạy lại, ảnh/video lời gọi thành công và phần giải thích hai transport cùng ba server primitives. Nếu demo stdio, giải thích khi nào sẽ dùng Streamable HTTP.
 
-**Trạng thái.** Chưa dựng server hoặc quay demo. [Yêu cầu kỹ thuật](requirements.md)
+**Bài làm.** Đã chạy MCP client và server qua stdio trên máy local. [Code, ảnh kết quả và trace](evidence.md) · [Yêu cầu kỹ thuật](requirements.md)

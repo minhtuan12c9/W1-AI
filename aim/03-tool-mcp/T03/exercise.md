@@ -6,4 +6,4 @@
 
 **Minh chứng cần chuẩn bị.** Ma trận quyền, một ca đọc được phép, một ca chờ duyệt và một ca xóa bị từ chối. Với ca từ chối, xác minh fixture không đổi, không tự retry và lỗi có lý do. Rà trace của các ca để xác nhận marker giả lập không xuất hiện.
 
-**Trạng thái.** Chưa thiết lập chính sách hoặc chạy test. [Yêu cầu kỹ thuật](requirements.md)
+**Bài làm.** Đã kiểm thử chính sách và ghi log từ chối ở host và server. [Minh chứng](evidence.md) · [Yêu cầu kỹ thuật](requirements.md)

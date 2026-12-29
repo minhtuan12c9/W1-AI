@@ -1,6 +1,6 @@
 # Module 3 — Tool Calling, MCP
 
-**Trạng thái** — T01 đã triển khai và có [minh chứng](T01/evidence.md). T02–T03 có tài liệu yêu cầu. Đọc cùng [agent.md](../../agent.md) và [đặc tả dự án](../../docs/AI_Finance_Assistant_Project_Spec.md).
+**Trạng thái** — T01, T02 và T03 đã có bài làm và minh chứng chạy local. [T01](T01/evidence.md) · [T02](T02/evidence.md) · [T03](T03/evidence.md)
 
 Mục tiêu của module là kết nối model với công cụ bên ngoài một cách an toàn. [Roadmap gốc AIM](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m3)
 

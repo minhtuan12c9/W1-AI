@@ -1,0 +1,83 @@
+{
+  "allow": {
+    "decision": "allow",
+    "sent": 1,
+    "is_error": false,
+    "result": {
+      "matches": [
+        {
+          "issue_id": "AIM-102",
+          "status": "OPEN"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "decision": "ask",
+    "sent": 0,
+    "is_error": true,
+    "result": {
+      "code": "APPROVAL_REQUIRED",
+      "message": "A human must confirm inclusion of completed issues."
+    }
+  },
+  "after_confirmation": {
+    "decision": "ask",
+    "sent": 1,
+    "is_error": false,
+    "result": {
+      "matches": [
+        {
+          "issue_id": "AIM-103",
+          "status": "DONE"
+        }
+      ]
+    }
+  },
+  "invalid_extra_fields": {
+    "decision": "reject",
+    "sent": 0,
+    "is_error": true,
+    "result": {
+      "code": "INVALID_ARGUMENTS",
+      "message": "Send query and optional boolean include_done."
+    }
+  },
+  "host_delete": {
+    "decision": "deny",
+    "sent": 0,
+    "is_error": true,
+    "result": {
+      "code": "PERMISSION_DENIED",
+      "message": "Read-only host policy."
+    }
+  },
+  "server_delete": {
+    "sent": 1,
+    "is_error": true,
+    "result": {
+      "code": "PERMISSION_DENIED",
+      "message": "Connector permits issue search only."
+    }
+  },
+  "server_unknown_name": {
+    "code": "PERMISSION_DENIED",
+    "message": "Connector permits issue search only."
+  },
+  "server_extra_field": {
+    "code": "INVALID_ARGUMENTS",
+    "message": "Send query and optional boolean include_done."
+  },
+  "unknown_operation": {
+    "decision": "deny",
+    "sent": 0,
+    "is_error": true,
+    "result": {
+      "code": "PERMISSION_DENIED",
+      "message": "Read-only host policy."
+    }
+  },
+  "fixture_before_sha256": "8039e43c0f3fdb9acd2478fa2a1a2091dbb1c1c1988da363f7e9bc2167af0779",
+  "fixture_after_sha256": "8039e43c0f3fdb9acd2478fa2a1a2091dbb1c1c1988da363f7e9bc2167af0779",
+  "credential_marker_in_trace_or_server_stderr": false
+}
