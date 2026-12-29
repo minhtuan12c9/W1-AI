@@ -36,7 +36,7 @@ Bảng dưới đây ghi trạng thái đọc trực tiếp trên AIM khi rà so
 | 00 — Chuẩn bị | Ba mục chuẩn bị đã xong. [Sổ tay và tóm tắt](aim/00-prepare/summary.md) |
 | [01 — Prompting](aim/01-prompting/requirements.md) | P01, P02 đã xong trên AIM. P03 chờ chấm. Có validator và minh chứng cũ. |
 | [02 — Skill](aim/02-skill/requirements.md) | S01, S05, S06 đã xong trên AIM. S03, S04, S07 chờ chấm. S03/S07 còn phần review độc lập theo minh chứng hiện có. |
-| [03 — Tool Calling, MCP](aim/03-tool-mcp/requirements.md) | Đã chuẩn bị tài liệu T01–T03. Chưa triển khai. Rank Tool & MCP đang chưa mở trên AIM tại lần kiểm tra. |
+| [03 — Tool Calling, MCP](aim/03-tool-mcp/requirements.md) | Rank Tool & MCP đã mở. T01 có [bài làm và minh chứng](aim/03-tool-mcp/T01/summary.md), chờ chủ dự án review trước khi nộp. T02–T03 có tài liệu yêu cầu. |
 | [04 — Agent](aim/04-agent/requirements.md) | Đã chuẩn bị tài liệu A01–A08, chưa triển khai. |
 | [05 — Multi-agent](aim/05-multi-agent/requirements.md) | Đã chuẩn bị tài liệu M01–M03, chưa triển khai. |
 | [06 — Orchestrator](aim/06-orchestrator/requirements.md) | Đã chuẩn bị tài liệu O01–O03, chưa triển khai. |

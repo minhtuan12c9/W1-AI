@@ -6,4 +6,4 @@
 
 **Minh chứng cần chuẩn bị.** Schema, mô tả tool, log input và kết quả theo ID lời gọi, ca đúng, ca lỗi và cách chạy lại. Có thể đưa ca không cần tool vào bộ có nhãn để chấm chọn tool.
 
-**Trạng thái.** Chưa viết code hoặc chạy test. [Yêu cầu kỹ thuật](requirements.md)
+**Bài làm.** Tra một issue theo mã `AIM-…` trên fixture chỉ đọc. Xem schema, test và cách tái hiện trong [tóm tắt T01](summary.md). [Yêu cầu kỹ thuật](requirements.md)
