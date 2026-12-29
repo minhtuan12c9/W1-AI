@@ -1,26 +1,37 @@
 package vn.so.chitieu.screens.pending
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.clickable
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import vn.so.chitieu.demo.*
 import vn.so.chitieu.ui.*
 
 @Composable
-fun PendingScreen(entries: List<Entry>, onBack: () -> Unit, onChoose: (Long, Category) -> Unit) {
+fun PendingScreen(entries: List<Entry>, onBack: () -> Unit, initialEntryId: Long?, onChoose: (Long, Category) -> Unit) {
     var choosingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    LaunchedEffect(initialEntryId) { if (initialEntryId != null) choosingId = initialEntryId }
     Page {
         PageTitle("Chờ phân loại", "Chọn mục đích cho các khoản đã được ghi nhận.", onBack)
         Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -45,8 +56,9 @@ private fun PendingCard(entry: Entry, onChoose: (Long, Category) -> Unit, onOthe
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             RoundIcon(Icons.Default.Notifications, Peach, Copper)
             Column {
-                Text("${fullDate(entry.date)} · Mẫu thông báo", color = Muted)
-                Text("Bạn vừa thanh toán", style = MaterialTheme.typography.titleMedium)
+                val source = if (entry.fromDemoNotification) "Mẫu thông báo" else "TPBank Mobile"
+                Text("${fullDate(entry.date)} · $source", color = Muted)
+                Text(if (entry.fromDemoNotification) "Bạn vừa thanh toán" else "Bạn vừa chuyển khoản", style = MaterialTheme.typography.titleMedium)
             }
         }
         Text(money(entry.amount), style = MaterialTheme.typography.headlineMedium)
@@ -66,16 +78,25 @@ private fun CategoryDialog(amount: Long, onDismiss: () -> Unit, onSelect: (Categ
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Chọn danh mục", style = MaterialTheme.typography.titleLarge)
                 Text("Khoản thanh toán ${money(amount)}", color = Muted)
-                Column(Modifier.weight(1f, fill = false).heightIn(max = 340.dp).verticalScroll(rememberScrollState())) {
+                Column(
+                    Modifier.weight(1f, fill = false).heightIn(max = 400.dp)
+                        .verticalScroll(rememberScrollState()).padding(top = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
                     SpendingGroup.entries.forEach { group ->
-                        Text(group.title, Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge, color = Green)
-                        ExpenseCategories.filter { it.group == group }.forEach { category ->
-                            Row(
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onSelect(category) }.padding(horizontal = 9.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(category.title, Modifier.weight(1f))
-                                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(16.dp), tint = Green)
+                        val personal = group == SpendingGroup.Personal
+                        val background = if (personal) Peach else Sage
+                        val foreground = if (personal) Copper else Green
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(group.title, style = MaterialTheme.typography.labelLarge, color = foreground)
+                            ExpenseCategories.filter { it.group == group }.chunked(2).forEach { categories ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    categories.forEach { category ->
+                                        CategoryButton(category.title, background, foreground, Modifier.weight(1f)) {
+                                            onSelect(category)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -83,5 +104,45 @@ private fun CategoryDialog(amount: Long, onDismiss: () -> Unit, onSelect: (Categ
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("Để sau") }
             }
         }
+    }
+}
+
+@Composable
+private fun CategoryButton(
+    title: String,
+    background: Color,
+    foreground: Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    val hovered by interactions.collectIsHoveredAsState()
+    val scale by animateFloatAsState(
+        if (pressed) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = 650f),
+        label = "Nhấn nút danh mục",
+    )
+    val color by animateColorAsState(
+        when {
+            pressed -> lerp(background, foreground, 0.15f)
+            hovered -> lerp(background, foreground, 0.08f)
+            else -> background
+        },
+        animationSpec = tween(140),
+        label = "Màu nút danh mục",
+    )
+    Button(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 52.dp).graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        },
+        interactionSource = interactions,
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = foreground),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 11.dp),
+    ) {
+        Text(title, textAlign = TextAlign.Center)
     }
 }

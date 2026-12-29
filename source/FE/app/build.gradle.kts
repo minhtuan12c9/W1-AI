@@ -21,7 +21,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    sourceSets.named("debug") {
+        java.srcDir(rootProject.file("../BE/src/main/kotlin"))
+    }
 }
 
 kotlin {

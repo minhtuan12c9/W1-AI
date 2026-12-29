@@ -1,9 +1,13 @@
 package vn.so.chitieu.demo
 
+import android.app.Application
+import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
+import vn.so.chitieu.notifications.FixtureEntries
+import vn.so.chitieu.notifications.FixtureNotifications
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -114,7 +118,6 @@ private fun sampleEntries(): List<Entry> {
         Entry(id, amount, note, LocalDate.of(2026, 6, day), category)
 
     return listOf(
-        Entry(90, 25_000, "", LocalDate.of(2026, 6, 25), null, fromDemoNotification = true),
         expense(13, 24, 80_000, Category.Fuel, "Đổ xăng"),
         expense(12, 24, 50_000, Category.Food, "Ăn trưa"),
         expense(11, 23, 29_000, Category.Coffee, "Café"),
@@ -131,12 +134,31 @@ private fun sampleEntries(): List<Entry> {
     )
 }
 
-class LedgerViewModel : ViewModel() {
-    var ledger by mutableStateOf(DemoLedger())
+class LedgerViewModel(private val app: Application) : AndroidViewModel(app) {
+    private val fixtures = FixtureEntries(app)
+    var ledger by mutableStateOf(DemoLedger().let { it.copy(entries = it.entries + fixtures.entries()) })
+        private set
+    var tpBankEnabled by mutableStateOf(fixtures.preferences.getLong(FixtureNotifications.TpBankEnabledSince, 0L) > 0L)
         private set
     private var nextId = 100L
+    private val fixtureChanges = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key?.startsWith(FixtureEntries.Prefix) == true) {
+            ledger = ledger.copy(entries = ledger.entries.filter { it.id > 0 } + fixtures.entries())
+        }
+    }
+
+    init { fixtures.preferences.registerOnSharedPreferenceChangeListener(fixtureChanges) }
+
+    override fun onCleared() {
+        fixtures.preferences.unregisterOnSharedPreferenceChangeListener(fixtureChanges)
+        super.onCleared()
+    }
 
     fun saveEntry(entry: Entry) {
+        if (entry.id < 0) {
+            if (fixtures.save(entry)) FixtureNotifications.cancel(app, entry.id)
+            return
+        }
         val entries = ledger.entries
         ledger = if (entry.id == 0L) {
             ledger.copy(entries = entries + entry.copy(id = nextId++))
@@ -146,16 +168,17 @@ class LedgerViewModel : ViewModel() {
     }
 
     fun removeEntry(id: Long) {
+        if (id < 0) {
+            fixtures.remove(id)
+            FixtureNotifications.cancel(app, id)
+            return
+        }
         ledger = ledger.copy(entries = ledger.entries.filterNot { it.id == id })
     }
 
     fun classify(id: Long, category: Category) {
         val entry = ledger.pending.firstOrNull { it.id == id } ?: return
         saveEntry(entry.copy(category = category))
-    }
-
-    fun addSampleNotification() {
-        saveEntry(Entry(0L, 25_000, "", ledger.reviewDate, null, fromDemoNotification = true))
     }
 
     fun setBudget(budget: Budget) { ledger = ledger.copy(budget = budget) }
@@ -170,6 +193,22 @@ class LedgerViewModel : ViewModel() {
     }
 
     fun setLockScreenPrivacy(hidden: Boolean) { ledger = ledger.copy(hideOnLockScreen = hidden) }
-    fun clearEntries() { ledger = ledger.copy(entries = emptyList()) }
-    fun restoreSample() { ledger = DemoLedger() }
+    fun updateTpBankTracking(enabled: Boolean) {
+        if (tpBankEnabled == enabled) return
+        val since = if (enabled) System.currentTimeMillis() else 0L
+        if (fixtures.preferences.edit().putLong(FixtureNotifications.TpBankEnabledSince, since).commit()) {
+            tpBankEnabled = enabled
+        }
+    }
+
+    fun clearEntries() {
+        fixtures.entries().filter { it.fromDemoNotification }.forEach { removeEntry(it.id) }
+        ledger = ledger.copy(entries = fixtures.entries().filterNot { it.fromDemoNotification })
+    }
+
+    fun restoreSample() {
+        clearEntries()
+        val sample = DemoLedger()
+        ledger = sample.copy(entries = sample.entries + ledger.entries)
+    }
 }

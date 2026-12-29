@@ -6,7 +6,7 @@ AI Personal Finance Assistant là dự án ứng dụng Android quản lý thu c
 
 Việc mở ứng dụng và nhập lại từng khoản thanh toán dễ khiến người dùng bỏ sót giao dịch. Ý tưởng của dự án là dùng thông báo ngân hàng đã được cho phép để điền sẵn thông tin giao dịch. Ứng dụng gợi ý danh mục, còn người dùng xác nhận hoặc sửa. Nhập tay vẫn là luồng chính cho tiền mặt, giao dịch thiếu thông báo và người dùng muốn ghi chép thủ công.
 
-**Trạng thái hiện tại.** Bản FE Android có các màn hình dùng dữ liệu mẫu để review. Xem [giao diện Android](FE/README.md) để mở từng màn hình và tìm APK debug. Kết nối thông báo ngân hàng, gửi tổng kết theo giờ và lưu trữ bền vững là phần tích hợp tiếp theo.
+**Trạng thái hiện tại.** Chủ dự án đã review bản FE. Bản debug đã nhận thông báo `25.000 đ` từ một ứng dụng phát mẫu riêng, cho chọn nhanh danh mục trên Android và hiển thị giao dịch đã lưu trong app. Xem [giao diện Android](FE/README.md) để cài hai APK và thử luồng. Kết nối ngân hàng thật, tổng kết theo giờ và lưu trữ đầy đủ là các phần tích hợp tiếp theo.
 
 - [Yêu cầu chức năng](requirements.md) ghi logic ngân sách từ bảng theo dõi cá nhân, luồng chọn nhanh danh mục và thông báo tổng kết hằng ngày.
 - [Lộ trình triển khai](roadmap.md) ghi thứ tự build, trạng thái từng giai đoạn, điều kiện nghiệm thu và cách lưu bằng chứng.

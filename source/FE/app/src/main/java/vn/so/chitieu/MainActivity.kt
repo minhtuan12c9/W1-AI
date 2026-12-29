@@ -1,12 +1,18 @@
 package vn.so.chitieu
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
@@ -24,8 +30,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.launch
 import vn.so.chitieu.demo.LedgerViewModel
+import vn.so.chitieu.notifications.FixtureNotifications
 import vn.so.chitieu.screens.budget.BudgetScreen
 import vn.so.chitieu.screens.budgeteditor.BudgetEditorScreen
 import vn.so.chitieu.screens.daily.DailyScreen
@@ -39,11 +47,59 @@ import vn.so.chitieu.ui.*
 
 class MainActivity : ComponentActivity() {
     private val model: LedgerViewModel by viewModels()
+    private var pendingRequest by mutableStateOf<Long?>(null)
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(Cream.toArgb(), Cream.toArgb()))
-        setContent { LedgerTheme { LedgerApp(model) } }
+        openPendingFrom(intent)
+        setContent {
+            LedgerTheme {
+                LedgerApp(model, pendingRequest, { pendingRequest = null }, ::openListenerSettings,
+                    ::allowPrompts, ::openFixtureSource)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openPendingFrom(intent)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (BuildConfig.DEBUG) FixtureNotifications.reconnectListener(this)
+    }
+
+    private fun openPendingFrom(intent: Intent) {
+        if (intent.action == FixtureNotifications.OpenPending) {
+            pendingRequest = intent.getLongExtra(FixtureNotifications.EntryId, 0L).takeIf { it < 0 }
+            intent.removeExtra(FixtureNotifications.EntryId)
+        }
+    }
+
+    private fun openListenerSettings() {
+        startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+    }
+
+    private fun allowPrompts() {
+        if (NotificationManagerCompat.from(this).areNotificationsEnabled()) return
+        if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+    }
+
+    private fun openFixtureSource(): String? {
+        if (packageName !in NotificationManagerCompat.getEnabledListenerPackages(this)) {
+            openListenerSettings()
+            return "Bật quyền đọc thông báo cho Sổ Chi Tiêu, rồi thử lại."
+        }
+        return try {
+            startActivity(Intent().setClassName(FixtureNotifications.SourcePackage, FixtureNotifications.SourceActivity))
+            null
+        } catch (_: ActivityNotFoundException) {
+            "Cần cài ứng dụng Nguồn giao dịch mẫu để thử."
+        }
     }
 }
 
@@ -61,15 +117,26 @@ private val ScreenStackSaver = listSaver<List<Screen>, String>(
 )
 
 @Composable
-private fun LedgerApp(model: LedgerViewModel) {
+private fun LedgerApp(
+    model: LedgerViewModel,
+    pendingRequest: Long?,
+    onRequestHandled: () -> Unit,
+    onListenerSettings: () -> Unit,
+    onAllowPrompts: () -> Unit,
+    openFixtureSource: () -> String?,
+) {
     val ledger = model.ledger
     var stack by rememberSaveable(stateSaver = ScreenStackSaver) { mutableStateOf(listOf(Screen.Dashboard)) }
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var focusedPendingId by rememberSaveable { mutableStateOf<Long?>(null) }
     val screen = stack.last()
     val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    fun go(next: Screen) { stack = stack + next }
+    fun go(next: Screen) {
+        if (next == Screen.Pending) focusedPendingId = null
+        stack = stack + next
+    }
     fun back() { if (stack.size > 1) stack = stack.dropLast(1) }
     fun selectTab(tab: Screen) {
         stack = if (tab == Screen.Dashboard) listOf(tab) else listOf(Screen.Dashboard, tab)
@@ -82,6 +149,16 @@ private fun LedgerApp(model: LedgerViewModel) {
         scope.launch {
             snackbars.currentSnackbarData?.dismiss()
             snackbars.showSnackbar(text)
+        }
+    }
+
+    LaunchedEffect(pendingRequest) {
+        if (pendingRequest != null) {
+            if (ledger.pending.any { it.id == pendingRequest }) {
+                focusedPendingId = pendingRequest
+                stack = listOf(Screen.Dashboard, Screen.Pending)
+            }
+            onRequestHandled()
         }
     }
 
@@ -125,7 +202,7 @@ private fun LedgerApp(model: LedgerViewModel) {
                     back()
                     message("Đã lưu ngân sách.")
                 }
-                Screen.Pending -> PendingScreen(ledger.pending, ::back) { id, category ->
+                Screen.Pending -> PendingScreen(ledger.pending, ::back, focusedPendingId) { id, category ->
                     model.classify(id, category)
                     message("Đã phân loại vào ${category.title}.")
                 }
@@ -140,7 +217,12 @@ private fun LedgerApp(model: LedgerViewModel) {
                     model::setReminderTime, model::setLockScreenPrivacy, model::restoreSample, model::clearEntries, ::message,
                 )
                 Screen.Onboarding -> OnboardingScreen(::back,
-                    onTrySample = { model.addSampleNotification(); go(Screen.Pending) },
+                    showFixture = BuildConfig.DEBUG,
+                    tpBankEnabled = model.tpBankEnabled,
+                    onTpBankEnabled = model::updateTpBankTracking,
+                    onListenerSettings = onListenerSettings,
+                    onAllowPrompts = onAllowPrompts,
+                    onTrySample = { openFixtureSource()?.let(::message) },
                     onManual = { openEditor() },
                 )
             }
