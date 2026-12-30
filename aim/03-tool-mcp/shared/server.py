@@ -3,13 +3,14 @@
 import asyncio
 import json
 import logging
+from itertools import islice
 
 from mcp import types
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from pydantic import AnyUrl
 
-from contract import DESCRIPTION, FIXTURE, PROMPT, RESOURCE, SCHEMA, SEARCH, VALIDATOR, error, server_allows
+from contract import DESCRIPTION, FIXTURE, MAX_MATCHES, PROMPT, RESOURCE, SCHEMA, SEARCH, VALIDATOR, error, server_allows
 
 server = Server("aim-issue-search", version="1.0.0")
 
@@ -32,18 +33,22 @@ async def call_tool(name, arguments):
     if not server_allows(name):
         return result(error("PERMISSION_DENIED", "Connector permits issue search only."), failed=True)
     if not VALIDATOR.is_valid(arguments):
-        return result(error("INVALID_ARGUMENTS", "Send query and optional boolean include_done."), failed=True)
+        return result(error("INVALID_ARGUMENTS", f"Send query, optional boolean include_done and optional limit 1–{MAX_MATCHES}."), failed=True)
     try:
         issues = json.loads(FIXTURE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return result(error("CATALOG_UNAVAILABLE", "Cannot verify issues right now."), failed=True)
     query = arguments["query"].casefold()
     include_done = arguments.get("include_done", False)
-    matches = [
+    limit = int(arguments.get("limit", MAX_MATCHES))
+    candidates = (
         {"issue_id": issue_id, "status": status}
-        for issue_id, status in issues.items()
+        for issue_id, status in sorted(issues.items())
         if (include_done or status != "DONE") and (query in issue_id.casefold() or query in status.casefold())
-    ]
+    )
+    matches = list(islice(candidates, limit + 1))
+    if len(matches) > limit:
+        return result({"matches": matches[:limit], "truncated": True})
     return result({"matches": matches})
 
 

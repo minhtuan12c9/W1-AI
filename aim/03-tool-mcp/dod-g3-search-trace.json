@@ -1,0 +1,29 @@
+{
+  "transport": "stdio",
+  "protocol": "2025-11-25",
+  "server": "aim-issue-search",
+  "limited_search": {
+    "decision": "allow",
+    "sent": 1,
+    "is_error": false,
+    "result": {
+      "matches": [
+        {
+          "issue_id": "AIM-101",
+          "status": "IN_PROGRESS"
+        }
+      ],
+      "truncated": true
+    }
+  },
+  "invalid_limits_checked": [
+    0,
+    21,
+    1.5,
+    true
+  ],
+  "search_arguments": {
+    "query": "AIM-",
+    "limit": 1
+  }
+}

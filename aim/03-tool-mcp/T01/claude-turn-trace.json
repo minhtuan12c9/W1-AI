@@ -1,0 +1,225 @@
+{
+  "transport": "offline fixture",
+  "runs": [
+    {
+      "model": "claude-opus-5-5",
+      "requests": [
+        {
+          "model": "claude-opus-5-5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check AIM-101 and AIM-999."
+            }
+          ],
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_issue_status",
+              "description": "Read the current status of one synthetic project issue by its explicit AIM issue ID. Use for status lookups only. Never guess a missing ID or use this tool to list, create, or update issues. Returns the issue ID and status.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "issue_id": {
+                    "type": "string",
+                    "description": "Exact ID such as AIM-101."
+                  }
+                },
+                "required": [
+                  "issue_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "auto"
+          }
+        },
+        {
+          "model": "claude-opus-5-5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check AIM-101 and AIM-999."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "use_success",
+                  "name": "get_issue_status",
+                  "input": {
+                    "issue_id": "AIM-101"
+                  }
+                },
+                {
+                  "type": "tool_use",
+                  "id": "use_missing",
+                  "name": "get_issue_status",
+                  "input": {
+                    "issue_id": "AIM-999"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "use_success",
+                  "is_error": false,
+                  "content": "{\"issue_id\": \"AIM-101\", \"status\": \"IN_PROGRESS\"}"
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "use_missing",
+                  "is_error": true,
+                  "content": "{\"code\": \"ISSUE_NOT_FOUND\", \"reason\": \"Check the exact issue ID with the user.\"}"
+                }
+              ]
+            }
+          ],
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_issue_status",
+              "description": "Read the current status of one synthetic project issue by its explicit AIM issue ID. Use for status lookups only. Never guess a missing ID or use this tool to list, create, or update issues. Returns the issue ID and status.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "issue_id": {
+                    "type": "string",
+                    "description": "Exact ID such as AIM-101."
+                  }
+                },
+                "required": [
+                  "issue_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "none"
+          }
+        }
+      ],
+      "fixture_reads": 2
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "requests": [
+        {
+          "model": "claude-sonnet-5-5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check AIM-101 and AIM-999."
+            }
+          ],
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_issue_status",
+              "description": "Read the current status of one synthetic project issue by its explicit AIM issue ID. Use for status lookups only. Never guess a missing ID or use this tool to list, create, or update issues. Returns the issue ID and status.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "issue_id": {
+                    "type": "string",
+                    "description": "Exact ID such as AIM-101."
+                  }
+                },
+                "required": [
+                  "issue_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "auto"
+          }
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check AIM-101 and AIM-999."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "use_success",
+                  "name": "get_issue_status",
+                  "input": {
+                    "issue_id": "AIM-101"
+                  }
+                },
+                {
+                  "type": "tool_use",
+                  "id": "use_missing",
+                  "name": "get_issue_status",
+                  "input": {
+                    "issue_id": "AIM-999"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "use_success",
+                  "is_error": false,
+                  "content": "{\"issue_id\": \"AIM-101\", \"status\": \"IN_PROGRESS\"}"
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "use_missing",
+                  "is_error": true,
+                  "content": "{\"code\": \"ISSUE_NOT_FOUND\", \"reason\": \"Check the exact issue ID with the user.\"}"
+                }
+              ]
+            }
+          ],
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_issue_status",
+              "description": "Read the current status of one synthetic project issue by its explicit AIM issue ID. Use for status lookups only. Never guess a missing ID or use this tool to list, create, or update issues. Returns the issue ID and status.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "issue_id": {
+                    "type": "string",
+                    "description": "Exact ID such as AIM-101."
+                  }
+                },
+                "required": [
+                  "issue_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "none"
+          }
+        }
+      ],
+      "fixture_reads": 2
+    }
+  ]
+}

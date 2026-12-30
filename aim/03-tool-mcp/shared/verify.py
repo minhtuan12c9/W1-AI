@@ -46,6 +46,14 @@ async def architecture():
         invalid = await session.call_tool(SEARCH, {"query": 102})
         verify(invalid.isError and invalid.structuredContent["code"] == "INVALID_ARGUMENTS",
                "server schema validation")
+        limited = await host_call(session, SEARCH, {"query": "AIM-", "limit": 1})
+        verify(not limited["is_error"] and limited["result"] == {
+            "matches": [{"issue_id": "AIM-101", "status": "IN_PROGRESS"}], "truncated": True,
+        }, "bounded search and explicit truncation")
+        for limit in (0, 21, 1.5, True):
+            rejected = await session.call_tool(SEARCH, {"query": "AIM-", "limit": limit})
+            verify(rejected.isError and rejected.structuredContent["code"] == "INVALID_ARGUMENTS",
+                   "server rejects invalid limits")
     return {
         "transport": "stdio", "protocol": initialized.protocolVersion,
         "server": initialized.serverInfo.name, "capabilities": sorted(capabilities),
@@ -54,6 +62,7 @@ async def architecture():
         "prompt_text": template.messages[0].content.text,
         "search": {"tool": SEARCH, "arguments": args, **found},
         "no_match": empty, "invalid_input": invalid.structuredContent,
+        "limited_search": limited, "invalid_limits_checked": [0, 21, 1.5, True],
     }
 
 

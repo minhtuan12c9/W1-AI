@@ -12,6 +12,7 @@ SEARCH = "search_issues"
 RESOURCE = "aim://issues/guide"
 PROMPT = "summarize_issue_search"
 DESCRIPTION = "Read matching issue IDs and statuses from the synthetic AIM catalog."
+MAX_MATCHES = 20
 SCHEMA = {
     "type": "object",
     "required": ["query"],
@@ -22,6 +23,8 @@ SCHEMA = {
                   "description": "Case-insensitive issue ID or status substring, e.g. AIM-102 or OPEN."},
         "include_done": {"type": "boolean", "default": False,
                          "description": "Also search completed issues. The host asks for approval."},
+        "limit": {"type": "integer", "minimum": 1, "maximum": MAX_MATCHES, "default": MAX_MATCHES,
+                  "description": "Maximum matches. Narrow the query when truncated is true."},
     },
 }
 VALIDATOR = Draft202012Validator(SCHEMA)

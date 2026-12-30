@@ -8,7 +8,7 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from contract import HERE, VALIDATOR, error, host_decision
+from contract import HERE, MAX_MATCHES, VALIDATOR, error, host_decision
 
 
 @asynccontextmanager
@@ -28,7 +28,7 @@ async def host_call(session, name, arguments, *, approved=False):
                 "result": error("PERMISSION_DENIED", "Read-only host policy.")}
     if not VALIDATOR.is_valid(arguments):
         return {"decision": "reject", "sent": 0, "is_error": True,
-                "result": error("INVALID_ARGUMENTS", "Send query and optional boolean include_done.")}
+                "result": error("INVALID_ARGUMENTS", f"Send query, optional boolean include_done and optional limit 1–{MAX_MATCHES}.")}
     decision = host_decision(name, arguments)
     if decision == "ask" and approved is not True:
         return {"decision": "ask", "sent": 0, "is_error": True,
