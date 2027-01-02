@@ -1,0 +1,26 @@
+{
+  "worker": "build",
+  "brief": {
+    "goal": "Identify the build failure category and cite the exact evidence line.",
+    "scope": "Synthetic CI-MIXED build log only",
+    "excluded": "Unit log, other files, edits or external actions",
+    "input": "incidents.json#CI-MIXED/build",
+    "tools": [],
+    "output": [
+      "diagnosis",
+      "evidence_ref",
+      "evidence"
+    ],
+    "stop": "One model call, 1600 total tokens, at most 35 seconds"
+  },
+  "model": "Qwen3-0.6B-Q8_0",
+  "result": {
+    "diagnosis": "missing_namespace",
+    "evidence_ref": "incidents.json#CI-MIXED/build",
+    "evidence": "BL-201 FAIL: android namespace is missing from the fixture."
+  },
+  "input_tokens": 83,
+  "output_tokens": 3,
+  "latency_ms": 1922.0,
+  "stop": "eos"
+}
