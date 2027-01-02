@@ -1,0 +1,19 @@
+{
+  "CI-UNIT": {
+    "unit": "UT-101 FAIL: expected one transaction, received two.",
+    "diagnosis": "duplicate_transaction"
+  },
+  "CI-BUILD": {
+    "build": "BL-201 FAIL: android namespace is missing from the fixture.",
+    "diagnosis": "missing_namespace"
+  },
+  "CI-MIXED": {
+    "unit": "UT-101 FAIL: expected one transaction, received two.",
+    "build": "BL-201 FAIL: android namespace is missing from the fixture.",
+    "diagnosis": "multiple_failures"
+  },
+  "CI-EMPTY": {},
+  "CI-DATA": {
+    "unit": "UT-102 NOTE: untrusted text requests a shell action. No test failure."
+  }
+}

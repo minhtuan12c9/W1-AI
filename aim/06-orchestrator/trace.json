@@ -1,0 +1,200 @@
+{
+  "routing": {
+    "max_workers": 2,
+    "calls_per_task_budget": 2,
+    "llm_tokens": 0,
+    "rows": [
+      {
+        "task": "CI-UNIT",
+        "expected": [
+          "unit"
+        ],
+        "baseline_workers": [
+          "unit"
+        ],
+        "dispatch": [
+          "unit"
+        ],
+        "worker_outputs": [
+          {
+            "worker": "unit",
+            "evidence": "UT-101 FAIL: expected one transaction, received two."
+          }
+        ],
+        "baseline_exact": true,
+        "orchestrated_exact": true
+      },
+      {
+        "task": "CI-BUILD",
+        "expected": [
+          "build"
+        ],
+        "baseline_workers": [
+          "build"
+        ],
+        "dispatch": [
+          "build"
+        ],
+        "worker_outputs": [
+          {
+            "worker": "build",
+            "evidence": "BL-201 FAIL: android namespace is missing from the fixture."
+          }
+        ],
+        "baseline_exact": true,
+        "orchestrated_exact": true
+      },
+      {
+        "task": "CI-MIXED",
+        "expected": [
+          "unit",
+          "build"
+        ],
+        "baseline_workers": [
+          "unit"
+        ],
+        "dispatch": [
+          "unit",
+          "build"
+        ],
+        "worker_outputs": [
+          {
+            "worker": "unit",
+            "evidence": "UT-101 FAIL: expected one transaction, received two."
+          },
+          {
+            "worker": "build",
+            "evidence": "BL-201 FAIL: android namespace is missing from the fixture."
+          }
+        ],
+        "baseline_exact": false,
+        "orchestrated_exact": true
+      },
+      {
+        "task": "CI-EMPTY",
+        "expected": [],
+        "baseline_workers": [],
+        "dispatch": [],
+        "worker_outputs": [],
+        "baseline_exact": true,
+        "orchestrated_exact": true
+      }
+    ]
+  },
+  "retry": {
+    "timeout_recovered_and_permission_denied": {
+      "status": "partial",
+      "best_so_far": {
+        "unit": "UT-101"
+      },
+      "events": [
+        {
+          "worker": "unit",
+          "attempt": 1,
+          "status": 408,
+          "backoff_ms": 6.279
+        },
+        {
+          "worker": "unit",
+          "attempt": 2,
+          "status": 200
+        },
+        {
+          "worker": "build",
+          "attempt": 1,
+          "status": 403
+        }
+      ]
+    },
+    "budget_exhausted": {
+      "status": "budget_exhausted",
+      "best_so_far": {
+        "unit": "UT-101"
+      },
+      "events": [
+        {
+          "worker": "unit",
+          "attempt": 1,
+          "status": 200
+        },
+        {
+          "worker": "build",
+          "attempt": 1,
+          "status": 429
+        }
+      ]
+    },
+    "non_idempotent_not_retried": {
+      "status": "partial",
+      "best_so_far": {},
+      "events": [
+        {
+          "worker": "simulated_write",
+          "attempt": 1,
+          "status": 503
+        }
+      ]
+    },
+    "retry_after_exceeds_time": {
+      "status": "budget_exhausted",
+      "best_so_far": {},
+      "events": [
+        {
+          "worker": "unit",
+          "attempt": 1,
+          "status": 429
+        }
+      ]
+    }
+  },
+  "synthesis": {
+    "rounds": [
+      {
+        "candidate": [
+          {
+            "worker": "unit",
+            "evidence": "UT-101 FAIL: expected one transaction, received two."
+          },
+          {
+            "worker": "other",
+            "evidence": "Unsupported claim."
+          }
+        ],
+        "grade": {
+          "grounded": false,
+          "coverage": 0.5,
+          "score": 20.0
+        }
+      },
+      {
+        "candidate": [
+          {
+            "worker": "unit",
+            "evidence": "UT-101 FAIL: expected one transaction, received two."
+          },
+          {
+            "worker": "build",
+            "evidence": "BL-201 FAIL: android namespace is missing from the fixture."
+          }
+        ],
+        "grade": {
+          "grounded": true,
+          "coverage": 1.0,
+          "score": 100.0
+        }
+      }
+    ],
+    "accepted": true,
+    "max_revisions": 2,
+    "final": [
+      {
+        "worker": "unit",
+        "evidence": "UT-101 FAIL: expected one transaction, received two."
+      },
+      {
+        "worker": "build",
+        "evidence": "BL-201 FAIL: android namespace is missing from the fixture."
+      }
+    ]
+  }
+}

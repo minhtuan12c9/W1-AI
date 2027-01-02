@@ -1,0 +1,12 @@
+{
+  "goal": "Rename ledger draft to pending entry in two synthetic docs.",
+  "plan": [
+    "api.txt",
+    "usage.txt"
+  ],
+  "verified": [
+    "api.txt"
+  ],
+  "decision": "Replace ledger draft with pending entry.",
+  "next": "usage.txt"
+}

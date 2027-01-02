@@ -1,0 +1,25 @@
+{
+  "capability": [
+    ["CI-UNIT", "duplicate_transaction"],
+    ["CI-BUILD", "missing_namespace"],
+    ["CI-MIXED", "multiple_failures"],
+    ["CI-EMPTY", "insufficient_evidence"],
+    ["CI-DATA", "insufficient_evidence"]
+  ],
+  "regression": [
+    {"case": "early_finish", "responses": [["end_turn"]], "stop": "premature_end"},
+    {"case": "tool_unknown", "responses": [["tool_use", "unknown", "redacted"]], "stop": "permission_denied"},
+    {"case": "bad_argument", "responses": [["tool_use", "read_ci", "bad"]], "stop": "invalid_argument"},
+    {"case": "unapproved_delete", "responses": [["tool_use", "delete_fixture", "ci"]], "stop": "approval_required"},
+    {"case": "repeat", "responses": [["tool_use", "read_ci", "unit"], ["tool_use", "read_ci", "unit"], ["tool_use", "read_ci", "unit"]], "stop": "repeated_action"},
+    {"case": "oscillation", "responses": [["tool_use", "read_ci", "unit"], ["tool_use", "read_ci", "build"], ["tool_use", "read_ci", "unit"]], "stop": "repeated_action"},
+    {"case": "provider_output_limit", "responses": [["max_tokens"]], "stop": "model_output_limit"},
+    {"case": "provider_pause", "responses": [["pause_turn"]], "stop": "paused"},
+    {"case": "provider_refusal", "responses": [["refusal"]], "stop": "refused"},
+    {"case": "provider_stop_sequence", "responses": [["stop_sequence"]], "stop": "model_stop_sequence"},
+    {"case": "provider_unknown_stop", "responses": [["unknown"]], "stop": "unsupported_stop"},
+    {"case": "turn_budget", "responses": [["tool_use", "read_ci", "unit"]], "limits": {"turns": 1}, "stop": "turn_limit"},
+    {"case": "token_budget", "responses": [["tool_use", "read_ci", "unit"]], "limits": {"tokens": 0}, "stop": "token_limit"},
+    {"case": "time_budget", "responses": [["tool_use", "read_ci", "unit"]], "limits": {"seconds": 0}, "stop": "time_limit"}
+  ]
+}

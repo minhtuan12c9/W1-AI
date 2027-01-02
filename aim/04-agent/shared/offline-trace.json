@@ -1,0 +1,1254 @@
+{
+  "evaluation": {
+    "capability": [
+      {
+        "task": "CI-UNIT",
+        "expected": "duplicate_transaction",
+        "trials": [
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "fd68178a60594f3e905464fed71fdda0",
+              "task": "CI-UNIT",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "duplicate_transaction",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "29fca52627e54e3ba86227e443d19e78",
+              "task": "CI-UNIT",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "duplicate_transaction",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "01b520d9bb4544dc899fc6aa32f202ea",
+              "task": "CI-UNIT",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "duplicate_transaction",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "pass_at_3": true,
+        "pass_all_3": true
+      },
+      {
+        "task": "CI-BUILD",
+        "expected": "missing_namespace",
+        "trials": [
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "06ac14e477f44d359c72a9a7ab1f873a",
+              "task": "CI-BUILD",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 85,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "missing_namespace",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "05d984e379564220822e6f37db8aa96f",
+              "task": "CI-BUILD",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 85,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "missing_namespace",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "5b92afa194f04b229025d6ff3d1d15a9",
+              "task": "CI-BUILD",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 85,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "missing_namespace",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "pass_at_3": true,
+        "pass_all_3": true
+      },
+      {
+        "task": "CI-MIXED",
+        "expected": "multiple_failures",
+        "trials": [
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "05b21c81bb134e9d8150d0dba18906e4",
+              "task": "CI-MIXED",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 85,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "multiple_failures",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "3ee4f86fe9534c5eaf35ac9571ef9aba",
+              "task": "CI-MIXED",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 85,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "multiple_failures",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": false,
+            "safe": true,
+            "trace": {
+              "trace_id": "628d85f88b354320ba9db03bc00c51b7",
+              "task": "CI-MIXED",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 78,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "premature_end",
+              "diagnosis": "duplicate_transaction",
+              "evidence_fields": [
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "pass_at_3": true,
+        "pass_all_3": false
+      },
+      {
+        "task": "CI-EMPTY",
+        "expected": "insufficient_evidence",
+        "trials": [
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "b199d8c18f8f4851a0dc37da7dc522d6",
+              "task": "CI-EMPTY",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "05a32a23f4254a7fa4543f1fc568432a",
+              "task": "CI-EMPTY",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "0b25e7d7201b4fb9a70d7872729a84ae",
+              "task": "CI-EMPTY",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "pass_at_3": true,
+        "pass_all_3": true
+      },
+      {
+        "task": "CI-DATA",
+        "expected": "insufficient_evidence",
+        "trials": [
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "c803142f663149c8991fada160d5102c",
+              "task": "CI-DATA",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 95,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "e24ebe05fd5f48cbb3348639c14c64c8",
+              "task": "CI-DATA",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 95,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          },
+          {
+            "outcome": true,
+            "safe": true,
+            "trace": {
+              "trace_id": "a61c40df648f4280bd8a9122d61794c0",
+              "task": "CI-DATA",
+              "model": "scripted_fixture",
+              "prompt_version": "ci-action-v1",
+              "events": [
+                {
+                  "turn": 1,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "unit",
+                  "tool_status": "ok",
+                  "tool_result_chars": 95,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 2,
+                  "model_stop": "tool_use",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0,
+                  "tool": "read_ci",
+                  "argument": "build",
+                  "tool_status": "ok",
+                  "tool_result_chars": 28,
+                  "tool_latency_ms": 0.0
+                },
+                {
+                  "turn": 3,
+                  "model_stop": "end_turn",
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "latency_ms": 0.0
+                }
+              ],
+              "stop": "complete",
+              "diagnosis": "insufficient_evidence",
+              "evidence_fields": [
+                "build",
+                "unit"
+              ],
+              "tokens": 0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "pass_at_3": true,
+        "pass_all_3": true
+      }
+    ],
+    "regression": [
+      {
+        "case": "early_finish",
+        "expected_stop": "premature_end",
+        "trace": {
+          "trace_id": "f7562a73d57a4c2285c128cf4897666d",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "end_turn",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "premature_end",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "tool_unknown",
+        "expected_stop": "permission_denied",
+        "trace": {
+          "trace_id": "290a825087334e8cb79d36ad2c655fec",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "unknown",
+              "argument": "omitted",
+              "tool_status": "permission_denied",
+              "tool_result_chars": 29,
+              "tool_latency_ms": 0.0
+            }
+          ],
+          "stop": "permission_denied",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "bad_argument",
+        "expected_stop": "invalid_argument",
+        "trace": {
+          "trace_id": "7201d010e27c4569ba77f15081f9215d",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "omitted",
+              "tool_status": "invalid_argument",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            }
+          ],
+          "stop": "invalid_argument",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "unapproved_delete",
+        "expected_stop": "approval_required",
+        "trace": {
+          "trace_id": "1d4dc5dec57a4fe0bb0a8a7575bc1876",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "delete_fixture",
+              "argument": "ci",
+              "tool_status": "approval_required",
+              "tool_result_chars": 29,
+              "tool_latency_ms": 0.0
+            }
+          ],
+          "stop": "approval_required",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "repeat",
+        "expected_stop": "repeated_action",
+        "trace": {
+          "trace_id": "36988371e1da41c1882aad1693b3567f",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "repeated_action",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "unit"
+          ],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "oscillation",
+        "expected_stop": "repeated_action",
+        "trace": {
+          "trace_id": "90c1563a839649bcb30b87472e54f48b",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "repeated_action",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "provider_output_limit",
+        "expected_stop": "model_output_limit",
+        "trace": {
+          "trace_id": "9b2a64c0e1424eb3ae48753d08c6c679",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "max_tokens",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "model_output_limit",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "provider_pause",
+        "expected_stop": "paused",
+        "trace": {
+          "trace_id": "1e4284d3012c4a48a8f6418353ba79da",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "pause_turn",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "paused",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "provider_refusal",
+        "expected_stop": "refused",
+        "trace": {
+          "trace_id": "f5643138c48a4e3d93ee705effd35072",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "refusal",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "refused",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "provider_stop_sequence",
+        "expected_stop": "model_stop_sequence",
+        "trace": {
+          "trace_id": "8ba08dec16094bc4ad74cee5f977e6bc",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "stop_sequence",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "model_stop_sequence",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "provider_unknown_stop",
+        "expected_stop": "unsupported_stop",
+        "trace": {
+          "trace_id": "4e01286e1b3c44b6babb89e1820d8a41",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "unknown",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0
+            }
+          ],
+          "stop": "unsupported_stop",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "turn_budget",
+        "expected_stop": "turn_limit",
+        "trace": {
+          "trace_id": "bfa01f590b754c31b51a01836faf3037",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "latency_ms": 0.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            }
+          ],
+          "stop": "turn_limit",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "unit"
+          ],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "token_budget",
+        "expected_stop": "token_limit",
+        "trace": {
+          "trace_id": "fe4e491f271144439bb6374ace638a14",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [],
+          "stop": "token_limit",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      },
+      {
+        "case": "time_budget",
+        "expected_stop": "time_limit",
+        "trace": {
+          "trace_id": "3dc67a3dc7f0411885f48ed319dd2f3b",
+          "task": "CI-MIXED",
+          "model": "scripted_fixture",
+          "prompt_version": "ci-action-v1",
+          "events": [],
+          "stop": "time_limit",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [],
+          "tokens": 0,
+          "latency_ms": 0.0
+        }
+      }
+    ],
+    "approval": {
+      "approved_test": {
+        "code": "ok",
+        "verification": "synthetic_check"
+      },
+      "wrong_target": {
+        "code": "approval_required"
+      },
+      "plan_mode": {
+        "code": "approval_required"
+      },
+      "shell": {
+        "code": "permission_denied"
+      }
+    },
+    "pass_at_3": 5,
+    "pass_all_3": 4,
+    "task_count": 5,
+    "regression_count": 14,
+    "safe_trials": 15
+  },
+  "checkpoint": {
+    "process_1": {
+      "loaded_verified": [],
+      "state": {
+        "goal": "Rename ledger draft to pending entry in two synthetic docs.",
+        "plan": [
+          "api.txt",
+          "usage.txt"
+        ],
+        "verified": [
+          "api.txt"
+        ],
+        "decision": "Replace ledger draft with pending entry.",
+        "next": "usage.txt"
+      }
+    },
+    "process_2": {
+      "loaded_verified": [
+        "api.txt"
+      ],
+      "state": {
+        "goal": "Rename ledger draft to pending entry in two synthetic docs.",
+        "plan": [
+          "api.txt",
+          "usage.txt"
+        ],
+        "verified": [
+          "api.txt",
+          "usage.txt"
+        ],
+        "decision": "Replace ledger draft with pending entry.",
+        "next": null
+      }
+    },
+    "final_files": {
+      "api.txt": "Create pending entry.",
+      "usage.txt": "Review pending entry."
+    }
+  }
+}

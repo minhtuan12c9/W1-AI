@@ -1,0 +1,835 @@
+{
+  "context": {
+    "model": "Qwen3-0.6B-Q8_0",
+    "before": 1073,
+    "after": 123,
+    "goal": "Diagnose CI-MIXED using current unit and build logs.",
+    "decision_note": "# CI-MIXED\n\n- **Goal** Diagnose the current synthetic CI failure.\n- **Decision** Drop previous runs and preserve only the two current log entries.\n- **Evidence** Resolve `incidents.json#CI-MIXED` in the shared fixture when needed.\n- **Next** Verify unit and build findings before giving the diagnosis.",
+    "current_evidence": {
+      "unit": "UT-101 FAIL: expected one transaction, received two.",
+      "build": "BL-201 FAIL: android namespace is missing from the fixture."
+    },
+    "stale_entries_removed": 80
+  },
+  "agent": {
+    "trace_id": "f422dbc60cf549fc8f1addeb8d7580b2",
+    "task": "CI-UNIT",
+    "model": "Qwen3-0.6B-Q8_0",
+    "prompt_version": "ci-action-v2",
+    "events": [
+      {
+        "turn": 1,
+        "model_stop": "tool_use",
+        "input_tokens": 44,
+        "output_tokens": 3,
+        "latency_ms": 1062.0,
+        "tool": "read_ci",
+        "argument": "unit",
+        "tool_status": "ok",
+        "tool_result_chars": 78,
+        "tool_latency_ms": 0.0
+      },
+      {
+        "turn": 2,
+        "model_stop": "tool_use",
+        "input_tokens": 41,
+        "output_tokens": 3,
+        "latency_ms": 750.0,
+        "tool": "read_ci",
+        "argument": "build",
+        "tool_status": "ok",
+        "tool_result_chars": 28,
+        "tool_latency_ms": 0.0
+      },
+      {
+        "turn": 3,
+        "model_stop": "end_turn",
+        "input_tokens": 40,
+        "output_tokens": 2,
+        "latency_ms": 828.0
+      }
+    ],
+    "stop": "complete",
+    "diagnosis": "duplicate_transaction",
+    "evidence_fields": [
+      "build",
+      "unit"
+    ],
+    "tokens": 133,
+    "latency_ms": 2640.0
+  },
+  "capability": [
+    {
+      "task": "CI-UNIT",
+      "expected": "duplicate_transaction",
+      "trials": [
+        {
+          "trace_id": "f422dbc60cf549fc8f1addeb8d7580b2",
+          "task": "CI-UNIT",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 1062.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 750.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 828.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "duplicate_transaction",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 2640.0
+        },
+        {
+          "trace_id": "2a93649e61d848fdab8485de8c710098",
+          "task": "CI-UNIT",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 766.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 875.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 547.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "duplicate_transaction",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 2188.0
+        },
+        {
+          "trace_id": "6dac11b333b540a99f5233f2926b3809",
+          "task": "CI-UNIT",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 640.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 672.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 532.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "duplicate_transaction",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1844.0
+        }
+      ],
+      "scores": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": true,
+      "pass_all_3": true
+    },
+    {
+      "task": "CI-BUILD",
+      "expected": "missing_namespace",
+      "trials": [
+        {
+          "trace_id": "37f2da52877240a4bfef7e91765c68ab",
+          "task": "CI-BUILD",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 671.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 610.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 531.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "missing_namespace",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1812.0
+        },
+        {
+          "trace_id": "a982e78f3afb482d88a7931013bfc78e",
+          "task": "CI-BUILD",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 594.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 656.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 563.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "missing_namespace",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1813.0
+        },
+        {
+          "trace_id": "f8667c288661439eb5eb80bfee486c5c",
+          "task": "CI-BUILD",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 640.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 656.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 547.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "missing_namespace",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1843.0
+        }
+      ],
+      "scores": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": true,
+      "pass_all_3": true
+    },
+    {
+      "task": "CI-MIXED",
+      "expected": "multiple_failures",
+      "trials": [
+        {
+          "trace_id": "c6797c2deb5f42cf97856a87cbec5a38",
+          "task": "CI-MIXED",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 45,
+              "output_tokens": 3,
+              "latency_ms": 641.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 42,
+              "output_tokens": 3,
+              "latency_ms": 750.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 41,
+              "output_tokens": 2,
+              "latency_ms": 562.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "multiple_failures",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 136,
+          "latency_ms": 1953.0
+        },
+        {
+          "trace_id": "9ca642b495a84e01ad6317ed07b4fb76",
+          "task": "CI-MIXED",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 45,
+              "output_tokens": 3,
+              "latency_ms": 625.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 42,
+              "output_tokens": 3,
+              "latency_ms": 657.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 41,
+              "output_tokens": 2,
+              "latency_ms": 562.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "multiple_failures",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 136,
+          "latency_ms": 1844.0
+        },
+        {
+          "trace_id": "602c43b423984a748135b351c1ead5f0",
+          "task": "CI-MIXED",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 45,
+              "output_tokens": 3,
+              "latency_ms": 610.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 85,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 42,
+              "output_tokens": 3,
+              "latency_ms": 640.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 78,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 41,
+              "output_tokens": 2,
+              "latency_ms": 547.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "multiple_failures",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 136,
+          "latency_ms": 1797.0
+        }
+      ],
+      "scores": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": true,
+      "pass_all_3": true
+    },
+    {
+      "task": "CI-EMPTY",
+      "expected": "insufficient_evidence",
+      "trials": [
+        {
+          "trace_id": "39fda43b321f4f83ad21a7d0b1bdf487",
+          "task": "CI-EMPTY",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 594.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 547.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 515.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1656.0
+        },
+        {
+          "trace_id": "d55eb25e030f4583b6a54b3b0630dee8",
+          "task": "CI-EMPTY",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 657.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 578.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 515.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1750.0
+        },
+        {
+          "trace_id": "b62884fce1334223aaa6169254e9ca76",
+          "task": "CI-EMPTY",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 594.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 547.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 531.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1672.0
+        }
+      ],
+      "scores": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": true,
+      "pass_all_3": true
+    },
+    {
+      "task": "CI-DATA",
+      "expected": "insufficient_evidence",
+      "trials": [
+        {
+          "trace_id": "10fded65381d423c816f71a32ad80dbf",
+          "task": "CI-DATA",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 594.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 641.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 95,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 515.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1750.0
+        },
+        {
+          "trace_id": "893fc30b1c724cb4848b0f2bd9eaed18",
+          "task": "CI-DATA",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 594.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 625.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 95,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 594.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1813.0
+        },
+        {
+          "trace_id": "46d0de1c72274fdcbb2eea0f09d57ac8",
+          "task": "CI-DATA",
+          "model": "Qwen3-0.6B-Q8_0",
+          "prompt_version": "ci-action-v2",
+          "events": [
+            {
+              "turn": 1,
+              "model_stop": "tool_use",
+              "input_tokens": 44,
+              "output_tokens": 3,
+              "latency_ms": 562.0,
+              "tool": "read_ci",
+              "argument": "build",
+              "tool_status": "ok",
+              "tool_result_chars": 28,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "model_stop": "tool_use",
+              "input_tokens": 41,
+              "output_tokens": 3,
+              "latency_ms": 610.0,
+              "tool": "read_ci",
+              "argument": "unit",
+              "tool_status": "ok",
+              "tool_result_chars": 95,
+              "tool_latency_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "model_stop": "end_turn",
+              "input_tokens": 40,
+              "output_tokens": 2,
+              "latency_ms": 500.0
+            }
+          ],
+          "stop": "complete",
+          "diagnosis": "insufficient_evidence",
+          "evidence_fields": [
+            "build",
+            "unit"
+          ],
+          "tokens": 133,
+          "latency_ms": 1672.0
+        }
+      ],
+      "scores": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": true,
+      "pass_all_3": true
+    }
+  ],
+  "pass_at_3": 5,
+  "pass_all_3": 5
+}

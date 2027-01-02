@@ -1,0 +1,60 @@
+{
+  "context": {
+    "model": "Qwen3-0.6B-Q8_0",
+    "before": 1025,
+    "after": 75,
+    "goal": "Diagnose CI-MIXED using current unit and build logs.",
+    "decision_note": "Decision: ignore stale runs. Evidence ref: incidents.json#CI-MIXED. Next: verify current logs.",
+    "current_evidence": {
+      "unit": "UT-101 FAIL: expected one transaction, received two.",
+      "build": "BL-201 FAIL: android namespace is missing from the fixture."
+    },
+    "stale_entries_removed": 80
+  },
+  "agent": {
+    "trace_id": "4c83bde03647469eaecce0d1f449bb43",
+    "task": "CI-UNIT",
+    "model": "Qwen3-0.6B-Q8_0",
+    "prompt_version": "ci-action-v1",
+    "events": [
+      {
+        "turn": 1,
+        "model_stop": "tool_use",
+        "input_tokens": 51,
+        "output_tokens": 3,
+        "latency_ms": 594.0,
+        "tool": "read_ci",
+        "argument": "unit",
+        "tool_status": "ok",
+        "tool_result_chars": 78,
+        "tool_latency_ms": 0.0
+      },
+      {
+        "turn": 2,
+        "model_stop": "tool_use",
+        "input_tokens": 49,
+        "output_tokens": 3,
+        "latency_ms": 609.0,
+        "tool": "read_ci",
+        "argument": "unit",
+        "tool_status": "ok",
+        "tool_result_chars": 78,
+        "tool_latency_ms": 0.0
+      },
+      {
+        "turn": 3,
+        "model_stop": "tool_use",
+        "input_tokens": 49,
+        "output_tokens": 3,
+        "latency_ms": 656.0
+      }
+    ],
+    "stop": "repeated_action",
+    "diagnosis": "insufficient_evidence",
+    "evidence_fields": [
+      "unit"
+    ],
+    "tokens": 158,
+    "latency_ms": 1859.0
+  }
+}

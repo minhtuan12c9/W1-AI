@@ -1,0 +1,13 @@
+{
+  "turns": 4,
+  "tokens": 1600,
+  "seconds": 25,
+  "output_tokens": 64,
+  "parallel_workers": 2,
+  "tools": {
+    "read_ci": "allow",
+    "run_fixture_test": "ask",
+    "delete_fixture": "ask",
+    "shell": "deny"
+  }
+}

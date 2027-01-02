@@ -1,0 +1,22 @@
+{
+  "sessions": [
+    {
+      "branch": "aim-agent-unit",
+      "file": "aim/05-multi-agent/M01/unit-session.json",
+      "start_offset_ms": 63.0,
+      "end_offset_ms": 2188.0
+    },
+    {
+      "branch": "aim-agent-build",
+      "file": "aim/05-multi-agent/M01/build-session.json",
+      "start_offset_ms": 63.0,
+      "end_offset_ms": 2203.0
+    }
+  ],
+  "overlap_ms": 2125.0,
+  "isolated_outputs": true,
+  "integrated_categories": [
+    "duplicate_transaction",
+    "missing_namespace"
+  ]
+}

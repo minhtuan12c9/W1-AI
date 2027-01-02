@@ -1,0 +1,40 @@
+{
+  "integration_owner": "maintainer",
+  "conflict": "unknown status representation",
+  "contract": "status field required, missing evidence maps to UNKNOWN",
+  "results": {
+    "omit_status": {
+      "outputs": [
+        {
+          "issue_id": "AIM-101",
+          "status": "OPEN"
+        },
+        {
+          "issue_id": "AIM-999"
+        }
+      ],
+      "passed": [
+        true,
+        false
+      ]
+    },
+    "emit_UNKNOWN": {
+      "outputs": [
+        {
+          "issue_id": "AIM-101",
+          "status": "OPEN"
+        },
+        {
+          "issue_id": "AIM-999",
+          "status": "UNKNOWN"
+        }
+      ],
+      "passed": [
+        true,
+        true
+      ]
+    }
+  },
+  "decision": "emit_UNKNOWN",
+  "post_integration_pass": true
+}

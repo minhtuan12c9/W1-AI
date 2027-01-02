@@ -37,9 +37,9 @@ Bảng dưới đây ghi trạng thái đọc trực tiếp trên AIM khi rà so
 | [01 — Prompting](aim/01-prompting/requirements.md) | P01, P02 đã xong trên AIM. P03 chờ chấm. Có validator và minh chứng cũ. |
 | [02 — Skill](aim/02-skill/requirements.md) | S01, S05, S06 đã xong trên AIM. S03, S04, S07 chờ chấm. S03/S07 còn phần review độc lập theo minh chứng hiện có. |
 | [03 — Tool Calling, MCP](aim/03-tool-mcp/requirements.md) | Rank Tool & MCP đã mở. [T01](aim/03-tool-mcp/T01/summary.md), [T02](aim/03-tool-mcp/T02/summary.md) và [T03](aim/03-tool-mcp/T03/summary.md) có bài làm và minh chứng local. Các bản nháp do chủ dự án review trước khi nộp AIM. |
-| [04 — Agent](aim/04-agent/requirements.md) | Đã chuẩn bị tài liệu A01–A08, chưa triển khai. |
-| [05 — Multi-agent](aim/05-multi-agent/requirements.md) | Đã chuẩn bị tài liệu M01–M03, chưa triển khai. |
-| [06 — Orchestrator](aim/06-orchestrator/requirements.md) | Đã chuẩn bị tài liệu O01–O03, chưa triển khai. |
+| [04 — Agent](aim/04-agent/requirements.md) | A01–A08 có bài làm và minh chứng local. [Kết quả và cách chạy lại của rank Agent](aim/04-agent/evidence.md). |
+| [05 — Multi-agent](aim/05-multi-agent/requirements.md) | M01–M03 có bài làm, hai phiên trên nhánh riêng và kết quả tích hợp. [Minh chứng M01](aim/05-multi-agent/M01/summary.md). |
+| [06 — Orchestrator](aim/06-orchestrator/requirements.md) | O01–O03 có bài làm và trace từ bài kiểm tra fixture. [Minh chứng O01](aim/06-orchestrator/O01/summary.md). |
 | [07 — Workflow](aim/07-workflow/requirements.md) | Đã chuẩn bị tài liệu W01–W03, chưa triển khai. |
 | [08 — Harness](aim/08-harness/requirements.md) | Đã chuẩn bị tài liệu H01–H02, chưa triển khai. |
 | [09 — RAG](aim/09-rag/requirements.md) | Đã chuẩn bị tài liệu R01–R02, chưa triển khai. |

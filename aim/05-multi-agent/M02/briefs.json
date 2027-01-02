@@ -1,0 +1,20 @@
+{
+  "unit": {
+    "goal": "Identify the unit-test failure category and cite the exact evidence line.",
+    "scope": "Synthetic CI-MIXED unit log only",
+    "excluded": "Build log, other files, edits or external actions",
+    "input": "incidents.json#CI-MIXED/unit",
+    "tools": [],
+    "output": ["diagnosis", "evidence_ref", "evidence"],
+    "stop": "One model call, 1600 total tokens, at most 35 seconds"
+  },
+  "build": {
+    "goal": "Identify the build failure category and cite the exact evidence line.",
+    "scope": "Synthetic CI-MIXED build log only",
+    "excluded": "Unit log, other files, edits or external actions",
+    "input": "incidents.json#CI-MIXED/build",
+    "tools": [],
+    "output": ["diagnosis", "evidence_ref", "evidence"],
+    "stop": "One model call, 1600 total tokens, at most 35 seconds"
+  }
+}
