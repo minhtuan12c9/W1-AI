@@ -1,0 +1,26 @@
+{
+  "worker": "unit",
+  "brief": {
+    "goal": "Identify the unit-test failure category and cite the exact evidence line.",
+    "scope": "Synthetic CI-MIXED unit log only",
+    "excluded": "Build log, other files, edits or external actions",
+    "input": "incidents.json#CI-MIXED/unit",
+    "tools": [],
+    "output": [
+      "diagnosis",
+      "evidence_ref",
+      "evidence"
+    ],
+    "stop": "One model call, 1600 total tokens, at most 35 seconds"
+  },
+  "model": "Qwen3-0.6B-Q8_0",
+  "result": {
+    "diagnosis": "duplicate_transaction",
+    "evidence_ref": "incidents.json#CI-MIXED/unit",
+    "evidence": "UT-101 FAIL: expected one transaction, received two."
+  },
+  "input_tokens": 83,
+  "output_tokens": 3,
+  "latency_ms": 1890.0,
+  "stop": "eos"
+}
