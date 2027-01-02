@@ -16,7 +16,7 @@ Bản FE dùng Kotlin và Jetpack Compose trong một mô-đun `app`. Màu xanh 
 | Cài đặt | [settings](app/src/main/java/vn/so/chitieu/screens/settings/README.md) |
 | Thiết lập theo dõi | [onboarding](app/src/main/java/vn/so/chitieu/screens/onboarding/README.md) |
 
-Mỗi thư mục trang chứa tệp Kotlin và README với thao tác review. Thiết kế dùng chung nằm trong `ui/`. Giao dịch nhập tay và cài đặt của bản FE dùng trạng thái trong phiên. Khoản đến từ thông báo giả lập được lưu riêng để nút chọn nhanh hoạt động khi app ở nền và dữ liệu vẫn còn khi mở lại. Tích hợp ngân hàng thật, lưu trữ đầy đủ và lịch gửi tổng kết thuộc các giai đoạn tiếp theo.
+Mỗi thư mục trang chứa tệp Kotlin và README với thao tác review. Thiết kế dùng chung nằm trong `ui/`. [BE trên thiết bị](../BE/README.md) quản lý phát hiện biến động TPBank, phân bổ và lưu dữ liệu. **Thiết lập theo dõi** mở một lần sau khi cài mới hoặc xóa dữ liệu. Có thể mở lại từ **Cài đặt**. Người dùng vẫn nhập tay khi bỏ qua bước cấp quyền.
 
 ## Build và mở trên thiết bị
 
@@ -47,10 +47,10 @@ $env:ANDROID_AVD_HOME = (Resolve-Path .\.android-tools\avd).Path
 ## Luồng nên review
 
 1. Mở **Tổng quan**. Với bộ mẫu mới, ngân sách chi còn `2.720.000 đ` và dành tiết kiệm `2.300.000 đ`.
-2. Vào **Cài đặt → Thiết lập theo dõi**. Bật quyền đọc thông báo cho **Sổ Chi Tiêu (giả lập)**, cấp quyền nhắc phân loại rồi bấm **Thử giao dịch 25.000 đ**. Ở ứng dụng **Nguồn giao dịch mẫu**, bấm **Gửi thanh toán 25.000 đ**. Mở bảng thông báo Android nếu thông báo chưa hiện nổi.
+2. Mở **Thiết lập theo dõi**. Bật quyền đọc thông báo cho **Sổ Chi Tiêu** và cấp quyền nhắc phân loại. Trong bản debug, bấm **Thử giao dịch mẫu** rồi chọn **Gửi thanh toán 25.000 đ** hoặc **Gửi mẫu tiền vào 2.000 đ**. Mở bảng thông báo Android nếu thông báo chưa hiện nổi.
 3. Bấm **Ăn uống** hoặc **Mua sắm** ngay trên thông báo của Sổ Chi Tiêu. Mở **Giao dịch** để thấy dòng **Thanh toán giả lập** đúng số tiền và danh mục. Từ bộ mẫu mới, ngân sách còn `2.695.000 đ`. Chọn **Khác…** trên thông báo sẽ mở bảng chọn trong app. Nếu bỏ qua thông báo, khoản đó vẫn nằm ở **Chờ phân loại**.
 4. Mở **Ngân sách → Theo dõi hằng ngày**, xem số liệu mẫu ngày `24/06/2026`. Thử chỉnh dự kiến của một nhóm rồi sửa hoặc xóa một giao dịch.
-5. Mở **Cài đặt**, thử đổi giờ tổng kết, xem báo cáo và xuất CSV. Dùng **Khôi phục dữ liệu mẫu** để quay lại dữ liệu ban đầu.
+5. Với tiền vào, chọn **Nhu cầu bắt buộc** hoặc **Chi tiêu cá nhân**. Dòng **Đã cộng vào nhóm** trong ngân sách hiển thị khoản đã phân bổ. Có thể mở giao dịch để đổi nhóm. Mẫu chỉ đi kèm bản debug.
 
 ## Kết quả kiểm tra trên máy
 

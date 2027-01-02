@@ -29,7 +29,10 @@ import vn.so.chitieu.demo.*
 import vn.so.chitieu.ui.*
 
 @Composable
-fun PendingScreen(entries: List<Entry>, onBack: () -> Unit, initialEntryId: Long?, onChoose: (Long, Category) -> Unit) {
+fun PendingScreen(
+    entries: List<Entry>, onBack: () -> Unit, initialEntryId: Long?,
+    onChoose: (Long, Category) -> Unit, onAllocate: (Long, SpendingGroup) -> Unit,
+) {
     var choosingId by rememberSaveable { mutableStateOf<Long?>(null) }
     LaunchedEffect(initialEntryId) { if (initialEntryId != null) choosingId = initialEntryId }
     Page {
@@ -37,12 +40,26 @@ fun PendingScreen(entries: List<Entry>, onBack: () -> Unit, initialEntryId: Long
         Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (entries.isEmpty()) EmptyPanel("Đã phân loại hết", "Giao dịch mới sẽ hiện ở đây khi cần bạn xác nhận.")
             entries.forEach { entry ->
-                PendingCard(entry, onChoose) { choosingId = entry.id }
+                PendingCard(entry, onChoose, onAllocate) { choosingId = entry.id }
             }
         }
     }
     val choosing = entries.firstOrNull { it.id == choosingId }
-    if (choosing != null) {
+    if (choosing?.kind == EntryKind.Income) {
+        Dialog(onDismissRequest = { choosingId = null }) {
+            Surface(shape = CardShape, color = Paper) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Chọn nhóm nhận tiền", style = MaterialTheme.typography.titleLarge)
+                    Text("Cộng ${money(choosing.amount)} vào nhóm chi tiêu nào?", color = Muted)
+                    IncomeButtons { group ->
+                        onAllocate(choosing.id, group)
+                        choosingId = null
+                    }
+                    TextButton({ choosingId = null }, Modifier.align(Alignment.End)) { Text("Để sau") }
+                }
+            }
+        }
+    } else if (choosing != null) {
         CategoryDialog(choosing.amount, onDismiss = { choosingId = null }) { category ->
             onChoose(choosing.id, category)
             choosingId = null
@@ -51,23 +68,37 @@ fun PendingScreen(entries: List<Entry>, onBack: () -> Unit, initialEntryId: Long
 }
 
 @Composable
-private fun PendingCard(entry: Entry, onChoose: (Long, Category) -> Unit, onOther: () -> Unit) {
+private fun PendingCard(entry: Entry, onChoose: (Long, Category) -> Unit, onAllocate: (Long, SpendingGroup) -> Unit, onOther: () -> Unit) {
+    val incoming = entry.kind == EntryKind.Income
     Panel {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             RoundIcon(Icons.Default.Notifications, Peach, Copper)
             Column {
                 val source = if (entry.fromDemoNotification) "Mẫu thông báo" else "TPBank Mobile"
                 Text("${fullDate(entry.date)} · $source", color = Muted)
-                Text(if (entry.fromDemoNotification) "Bạn vừa thanh toán" else "Bạn vừa chuyển khoản", style = MaterialTheme.typography.titleMedium)
+                Text(if (incoming) "Bạn vừa nhận tiền" else "Bạn vừa thanh toán", style = MaterialTheme.typography.titleMedium)
             }
         }
-        Text(money(entry.amount), style = MaterialTheme.typography.headlineMedium)
-        Text("Khoản này dành cho việc gì?", color = Muted)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton({ onChoose(entry.id, Category.Food) }, Modifier.weight(1f)) { Text("Ăn uống") }
-            OutlinedButton({ onChoose(entry.id, Category.Shopping) }, Modifier.weight(1f)) { Text("Mua sắm") }
+        Text(if (incoming) signedMoney(entry.amount) else money(entry.amount), style = MaterialTheme.typography.headlineMedium)
+        if (incoming) {
+            Text("Bạn muốn cộng vào nhóm nào?", color = Muted)
+            IncomeButtons { onAllocate(entry.id, it) }
+        } else {
+            Text("Khoản này dành cho việc gì?", color = Muted)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton({ onChoose(entry.id, Category.Food) }, Modifier.weight(1f)) { Text("Ăn uống") }
+                OutlinedButton({ onChoose(entry.id, Category.Shopping) }, Modifier.weight(1f)) { Text("Mua sắm") }
+            }
+            TextButton(onClick = onOther) { Text("Khác…") }
         }
-        TextButton(onClick = onOther) { Text("Khác…") }
+    }
+}
+
+@Composable
+private fun IncomeButtons(onSelect: (SpendingGroup) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        CategoryButton(SpendingGroup.Essentials.title, Sage, Green, Modifier.fillMaxWidth()) { onSelect(SpendingGroup.Essentials) }
+        CategoryButton(SpendingGroup.Personal.title, Peach, Copper, Modifier.fillMaxWidth()) { onSelect(SpendingGroup.Personal) }
     }
 }
 

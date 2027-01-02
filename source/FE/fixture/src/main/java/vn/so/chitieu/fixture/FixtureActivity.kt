@@ -19,15 +19,21 @@ private const val PermissionRequest = 1
 
 class FixtureActivity : Activity() {
     private lateinit var status: TextView
+    private var incoming = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        incoming = savedInstanceState?.getBoolean("incoming") ?: false
         val padding = (24 * resources.displayMetrics.density).toInt()
         status = TextView(this).apply { text = "Mở bảng thông báo sau khi gửi để chọn danh mục." }
         val title = TextView(this).apply { text = "Nguồn giao dịch mẫu"; textSize = 26f }
         val send = Button(this).apply {
             text = "Gửi thanh toán 25.000 đ"
-            setOnClickListener { sendFixture() }
+            setOnClickListener { incoming = false; sendFixture() }
+        }
+        val receive = Button(this).apply {
+            text = "Gửi mẫu tiền vào 2.000 đ"
+            setOnClickListener { incoming = true; sendFixture() }
         }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -35,6 +41,7 @@ class FixtureActivity : Activity() {
             setPadding(padding, padding, padding, padding)
             addView(title)
             addView(send)
+            addView(receive)
             addView(status)
         })
     }
@@ -54,12 +61,17 @@ class FixtureActivity : Activity() {
         val fixture = Notification.Builder(this, Channel)
             .setSmallIcon(android.R.drawable.stat_notify_more)
             .setContentTitle("Giao dịch giả lập")
-            .setContentText("Thanh toán thành công 25.000 đ")
+            .setContentText(if (incoming) "Đã nhận chuyển khoản 2.000 đ" else "Thanh toán thành công 25.000 đ")
             .addExtras(Bundle().apply { putString("vn.so.chitieu.fixture.REFERENCE", reference) })
             .setTimeoutAfter(3_600_000L)
             .build()
         manager.notify(reference, 1, fixture)
-        status.text = "Đã gửi 25.000 đ. Kéo bảng thông báo xuống để chọn danh mục trong thông báo Sổ Chi Tiêu."
+        status.text = "Đã gửi mẫu ${if (incoming) "tiền vào 2.000 đ" else "thanh toán 25.000 đ"}. Kéo bảng thông báo xuống để thử trên Sổ Chi Tiêu."
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("incoming", incoming)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {

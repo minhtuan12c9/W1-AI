@@ -21,6 +21,7 @@ fun TransactionEditorScreen(
     var dateText by rememberSaveable(entry?.id) { mutableStateOf((entry?.date ?: defaultDate).toString()) }
     var kind by rememberSaveable(entry?.id) { mutableStateOf(entry?.kind ?: EntryKind.Expense) }
     var selected by rememberSaveable(entry?.id) { mutableStateOf(entry?.category?.takeIf { it.group != null }) }
+    var fundedGroup by rememberSaveable(entry?.id) { mutableStateOf(entry?.fundedGroup) }
     var attempted by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val amount = amountText.toLongOrNull() ?: 0L
@@ -58,12 +59,21 @@ fun TransactionEditorScreen(
                 if (attempted && category == null) Text("Chọn danh mục cho khoản chi.", color = MaterialTheme.colorScheme.error)
             }
         }
+        if (kind == EntryKind.Income) {
+            Panel {
+                Text("Cộng tiền vào nhóm", style = MaterialTheme.typography.titleLarge)
+                SpendingGroup.entries.forEach { group ->
+                    FilterChip(fundedGroup == group, { fundedGroup = group }, label = { Text(group.title) })
+                }
+                FilterChip(fundedGroup == null, { fundedGroup = null }, label = { Text("Chưa phân bổ") })
+            }
+        }
         Button(
             onClick = {
                 attempted = true
                 if (amount > 0 && category != null) {
                     onSave(Entry(entry?.id ?: 0L, amount, note.trim(), LocalDate.parse(dateText), category,
-                        kind, entry?.fromDemoNotification ?: false))
+                        kind, entry?.fromDemoNotification ?: false, if (kind == EntryKind.Income) fundedGroup else null))
                 }
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),

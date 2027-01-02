@@ -9,8 +9,8 @@ Tài liệu này mô tả luồng ghi nhận giao dịch, hai bảng ngân sách
 | APP-01 | Thiết lập kỳ ngân sách | Nhập tiền đầu kỳ và hạn mức của hai nhóm **Nhu cầu bắt buộc**, **Chi tiêu cá nhân**. App tự tính phần dành tiết kiệm. Báo lỗi nếu tổng phân bổ vượt tiền đầu kỳ. Dữ liệu còn sau khi mở lại app. |
 | APP-02 | Ghi chép và phân loại thủ công (F02, F07) | Thêm, xem, lọc, sửa, chuyển nhóm và xóa giao dịch khi ngoại tuyến. Mỗi danh mục chi thuộc một nhóm. Mọi thay đổi cập nhật ngày và kỳ liên quan. |
 | APP-03 | Theo dõi dự kiến và thực chi (F07, F08) | Hiển thị theo ngày và nhóm các số dự kiến, thực chi theo danh mục, còn lại trong kỳ và chênh lệch so với dự kiến. Tổng kỳ khớp bộ số mẫu bên dưới, kể cả khi chênh lệch âm. |
-| APP-04 | Cấp quyền và nhận diện giao dịch (F01, F03, F04) | Chỉ xử lý thông báo từ nguồn ngân hàng đã bật. Đọc đúng số tiền, chiều tiền và trạng thái thành công từ mẫu đã kiểm chứng. Bỏ qua OTP, thông báo ngoài nguồn, giao dịch thất bại và thông báo số dư đơn thuần. Từ chối hoặc thu hồi quyền vẫn dùng được nhập tay. |
-| APP-05 | Chọn nhanh và xử lý giao dịch chờ (F05, F06) | Lưu giao dịch hợp lệ vào danh sách chờ trước khi nhắc. Chọn một danh mục sẽ xác nhận đúng giao dịch. Bỏ qua lời nhắc vẫn xem được giao dịch chờ. Sự kiện lặp và thao tác bấm lặp hay hết hiệu lực không tạo khoản chi mới hoặc ghi đè bản sửa mới hơn. |
+| APP-04 | Cấp quyền và nhận diện giao dịch (F01, F03, F04) | Khi mở lần đầu, hướng dẫn cấp quyền gửi, đọc thông báo, bật nguồn ngân hàng và cấu hình banner/chạy nền theo máy. Có thể bỏ qua để nhập tay. Chỉ xử lý nguồn đã bật và mẫu hợp lệ, kể cả khi TPBank chỉ gửi một push có dòng `PS` cho thanh toán QR. |
+| APP-05 | Chọn nhanh và xử lý giao dịch chờ (F05, F06) | Lưu giao dịch hợp lệ vào danh sách chờ trước khi nhắc. Khoản chi chọn danh mục. Khoản tiền vào chọn nhóm **Nhu cầu bắt buộc** hoặc **Chi tiêu cá nhân** và chỉ cộng vào nhóm sau khi xác nhận. Bỏ qua lời nhắc vẫn thấy giao dịch chờ. Sự kiện lặp và thao tác bấm lặp hay hết hiệu lực không tạo khoản mới hoặc ghi đè bản sửa mới hơn. |
 | APP-06 | Tổng kết hằng ngày theo giờ tự chọn | Bật, đổi giờ hoặc tắt nhắc trong cài đặt. Theo giờ địa phương, gửi tối đa một tổng kết cho mỗi ngày. Hiển thị thực chi hôm nay, số còn lại trong kỳ và chênh lệch so với dự kiến cho từng nhóm và toàn bộ hai nhóm. Chạm thông báo mở chi tiết ngày tương ứng. |
 | APP-07 | Ngưỡng ngân sách và gợi ý danh mục (F08, F09) | Cảnh báo ngưỡng cấu hình cho kỳ hoặc danh mục, mỗi ngưỡng chỉ nhắc một lần trong phạm vi áp dụng. Gợi ý trên thiết bị dựa vào lựa chọn đã xác nhận và luôn cho người dùng chọn lại. |
 | APP-08 | Kiểm soát và bảo vệ dữ liệu (F10) | Xuất CSV tới vị trí người dùng chọn, đặt lại lịch sử gợi ý hoặc xóa dữ liệu app. Mặc định ẩn số tiền trên màn hình khóa và không lưu nội dung thông báo ngân hàng gốc. |
@@ -37,7 +37,7 @@ Lưu số tiền bằng số nguyên VND. Hạn mức có thể bằng 0. Phần
 | Chỉ số | Công thức |
 | --- | --- |
 | Tổng chi trong ngày của một nhóm | Tổng các khoản chi theo danh mục của nhóm trong ngày. Hoàn tiền đã liên kết điều chỉnh chi ròng theo ngày hoàn tiền. |
-| Còn lại trong kỳ của một nhóm tại một ngày | Hạn mức đầu kỳ của nhóm trừ tổng chi của nhóm từ đầu kỳ đến hết ngày đó. Có thể âm khi vượt hạn mức. |
+| Còn lại trong kỳ của một nhóm tại một ngày | Hạn mức đầu kỳ của nhóm cộng các khoản thu đã phân bổ vào nhóm đến hết ngày đó, rồi trừ tổng chi của nhóm trong cùng thời gian. Có thể âm khi chi vượt số tiền khả dụng. |
 | Chênh lệch so với dự kiến trong ngày của một nhóm | Dự kiến ngày của nhóm trừ thực chi trong ngày của nhóm. Số âm nghĩa là chi vượt dự kiến. |
 | Tổng chi và tổng còn lại | Cộng giá trị tương ứng của hai nhóm. Tổng còn lại trong bảng theo dõi là số dư **ngân sách chi**, gồm hai nhóm chi. |
 | Chênh lệch chung trong ngày và lũy kế kỳ | Cộng chênh lệch của hai nhóm để có số của ngày. Cộng các chênh lệch ngày đã có kế hoạch để có số lũy kế, kèm trạng thái thiếu dự kiến nếu chưa đủ dữ liệu. |

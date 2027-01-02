@@ -3,14 +3,15 @@ package vn.so.chitieu.bank
 import java.text.Normalizer
 import java.util.Locale
 
-internal data class TpBankTransfer(val amount: Long, val reference: String)
+internal enum class TpBankDirection { Debit, Credit }
 
-/** Recognizes the TPBank debit and balance format observed on the test phone. */
+internal data class TpBankTransfer(val amount: Long, val reference: String, val direction: TpBankDirection)
+
+/** Recognizes signed balance movements in the verified TPBank notification format. */
 internal object TpBankTransferParser {
     private val fields = Regex("""(?:^|(?<=\s))(ps|sd(?:\s+kha\s+dung)?|nd|so\s+gd)\s*:""")
     private val unsupported = Regex("""\b(otp|ma xac thuc|that bai|khong thanh cong|dang xu ly|cho xu ly|tu choi|hoan tien|dao giao dich)\b""")
-    private val outgoing = Regex("""^[-\u2212]\s*([0-9]+(?:[.,][0-9]+)*)(?:\s*(?:vnd|d))?$""")
-    private val transferPurpose = Regex("""\bchuyen\s+tien\b""")
+    private val movement = Regex("""^([+\-\u2212])\s*([0-9]+(?:[.,][0-9]+)*)(?:\s*(?:vnd|d))?$""")
     private val bankReference = Regex("""[0-9]{3}[a-z][0-9]{12}""")
     private val vnd = Regex("""[0-9]\s*(?:vnd|d)$""")
     private val thousands = Regex("""[0-9]{1,3}([.,])[0-9]{3}(?:\1[0-9]{3})*""")
@@ -26,17 +27,15 @@ internal object TpBankTransferParser {
             if (values.put(name, text.substring(match.range.last + 1, last).trim()) != null) return null
         }
 
-        val debit = values["ps"] ?: return null
+        val change = values["ps"] ?: return null
         val balance = values["sd"] ?: return null
-        if (!vnd.containsMatchIn(debit) && !vnd.containsMatchIn(balance)) return null
-        val details = values["nd"] ?: return null
-        if (!transferPurpose.containsMatchIn(details)) return null
+        if (!vnd.containsMatchIn(change) && !vnd.containsMatchIn(balance)) return null
         val reference = values["so gd"]?.takeIf(bankReference::matches) ?: return null
-        val number = outgoing.matchEntire(debit)?.groupValues?.get(1) ?: return null
+        val (sign, number) = movement.matchEntire(change)?.destructured ?: return null
         val integer = if (number.endsWith(".00") || number.endsWith(",00")) number.dropLast(3) else number
         if (!integer.all { it in '0'..'9' } && !thousands.matches(integer)) return null
         val amount = integer.filter { it in '0'..'9' }.toLongOrNull()?.takeIf { it > 0 } ?: return null
-        return TpBankTransfer(amount, reference)
+        return TpBankTransfer(amount, reference, if (sign == "+") TpBankDirection.Credit else TpBankDirection.Debit)
     }
 
     private fun normalize(value: String): String = Normalizer.normalize(value.lowercase(Locale.ROOT), Normalizer.Form.NFD)

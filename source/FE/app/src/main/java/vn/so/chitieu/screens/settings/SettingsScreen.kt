@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import vn.so.chitieu.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -47,9 +48,10 @@ fun SettingsScreen(
                 val saved = withContext(Dispatchers.IO) {
                     try {
                         context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use { writer ->
-                            writer.write("\uFEFFNgày,Loại,Danh mục,Số tiền VND,Ghi chú\r\n")
+                            writer.write("\uFEFFNgày,Loại,Danh mục,Nhóm nhận tiền,Số tiền VND,Ghi chú\r\n")
                             ledger.entries.filterNot { it.pending }.sortedByDescending { it.date }.forEach { entry ->
-                                val cells = listOf(entry.date.toString(), entry.kind.title, entry.category?.title.orEmpty(), entry.amount.toString(), entry.note)
+                                val cells = listOf(entry.date.toString(), entry.kind.title, entry.category?.title.orEmpty(),
+                                    entry.fundedGroup?.title.orEmpty(), entry.amount.toString(), entry.note)
                                 writer.append(cells.joinToString(",", transform = ::csvCell)).append("\r\n")
                             }
                         } != null
@@ -59,7 +61,7 @@ fun SettingsScreen(
                         false
                     }
                 }
-                onFeedback(if (saved) "Đã xuất dữ liệu mẫu." else "Không thể ghi tệp CSV.")
+                onFeedback(if (saved) "Đã xuất giao dịch." else "Không thể ghi tệp CSV.")
             }
         }
     }
@@ -68,7 +70,7 @@ fun SettingsScreen(
         PageTitle("Cài đặt", "Tùy chỉnh cách ghi nhận và nhắc chi tiêu.")
         SectionTitle("Theo dõi giao dịch")
         Panel {
-            ActionRow(Icons.Default.Info, "Thiết lập theo dõi", "Xem luồng cấp quyền và thử giao dịch mẫu", onOnboarding)
+            ActionRow(Icons.Default.Info, "Thiết lập theo dõi", "Quản lý quyền thông báo và nguồn ngân hàng", onOnboarding)
         }
         SectionTitle("Nhắc tổng kết")
         Panel {
@@ -78,18 +80,20 @@ fun SettingsScreen(
             ActionRow(Icons.Default.Notifications, "Giờ tổng kết · $time", "Chọn giờ theo giờ địa phương") {
                 TimePickerDialog(context, { _, hour, minute -> onTime(hour, minute) }, ledger.reminderHour, ledger.reminderMinute, true).show()
             }
-            ActionRow(Icons.Default.DateRange, "Xem trước tổng kết", "Mở báo cáo ngày từ dữ liệu mẫu", onDaily)
+            ActionRow(Icons.Default.DateRange, "Xem trước tổng kết", "Mở báo cáo ngày trong sổ", onDaily)
             HorizontalDivider()
-            SettingsSwitch("Ẩn số tiền khi khóa màn hình", "Tùy chọn quyền riêng tư của bản FE.", ledger.hideOnLockScreen, onPrivacy)
+            SettingsSwitch("Ẩn số tiền khi khóa màn hình", "Ẩn nội dung thông báo của Sổ Chi Tiêu.", ledger.hideOnLockScreen, onPrivacy)
         }
-        SectionTitle("Dữ liệu mẫu")
+        SectionTitle("Dữ liệu")
         Panel {
-            ActionRow(Icons.Default.Info, "Xuất CSV", "Lưu các giao dịch đã phân loại của phiên này") { export.launch("so-chi-tieu-mau.csv") }
-            ActionRow(Icons.Default.Refresh, "Khôi phục dữ liệu mẫu", "Đưa số liệu và tùy chọn về bộ mẫu ban đầu") {
-                onReset()
-                onFeedback("Đã khôi phục dữ liệu mẫu.")
+            ActionRow(Icons.Default.Info, "Xuất CSV", "Lưu các giao dịch đã phân loại") { export.launch("so-chi-tieu.csv") }
+            if (BuildConfig.DEBUG) {
+                ActionRow(Icons.Default.Refresh, "Hiện dữ liệu mẫu", "Thêm các dòng mẫu để xem lại giao diện") {
+                    onReset()
+                    onFeedback("Đã hiện dữ liệu mẫu.")
+                }
+                ActionRow(Icons.Default.Delete, "Xóa giao dịch mẫu", "Chỉ xóa các khoản giả lập") { confirmClear = true }
             }
-            ActionRow(Icons.Default.Delete, "Xóa giao dịch mẫu", "Xóa các giao dịch đang hiển thị trong phiên") { confirmClear = true }
         }
     }
     if (confirmClear) {
@@ -98,7 +102,7 @@ fun SettingsScreen(
             confirmButton = { TextButton(onClick = {
                 onClear()
                 confirmClear = false
-                onFeedback("Đã xóa giao dịch trong phiên.")
+                onFeedback("Đã xóa giao dịch mẫu.")
             }) { Text("Xóa") } },
             dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Hủy") } })
     }

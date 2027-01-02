@@ -3,6 +3,8 @@ package vn.so.chitieu
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -31,6 +33,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
 import vn.so.chitieu.demo.LedgerViewModel
 import vn.so.chitieu.notifications.FixtureNotifications
@@ -39,6 +42,7 @@ import vn.so.chitieu.screens.budgeteditor.BudgetEditorScreen
 import vn.so.chitieu.screens.daily.DailyScreen
 import vn.so.chitieu.screens.dashboard.DashboardScreen
 import vn.so.chitieu.screens.onboarding.OnboardingScreen
+import vn.so.chitieu.screens.onboarding.NotificationSetupStatus
 import vn.so.chitieu.screens.pending.PendingScreen
 import vn.so.chitieu.screens.settings.SettingsScreen
 import vn.so.chitieu.screens.transactioneditor.TransactionEditorScreen
@@ -48,7 +52,8 @@ import vn.so.chitieu.ui.*
 class MainActivity : ComponentActivity() {
     private val model: LedgerViewModel by viewModels()
     private var pendingRequest by mutableStateOf<Long?>(null)
-    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private var setupStatus by mutableStateOf(NotificationSetupStatus())
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { refreshSetupStatus() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,7 +62,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LedgerTheme {
                 LedgerApp(model, pendingRequest, { pendingRequest = null }, ::openListenerSettings,
-                    ::allowPrompts, ::openFixtureSource)
+                    ::allowPrompts, ::openFixtureSource, setupStatus, ::openBannerSettings, ::openAppSettings)
             }
         }
     }
@@ -69,7 +74,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (BuildConfig.DEBUG) FixtureNotifications.reconnectListener(this)
+        FixtureNotifications.reconnectListener(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshSetupStatus()
     }
 
     private fun openPendingFrom(intent: Intent) {
@@ -84,9 +94,30 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun allowPrompts() {
-        if (NotificationManagerCompat.from(this).areNotificationsEnabled()) return
-        if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-        else startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+        }
+    }
+
+    private fun openBannerSettings() {
+        FixtureNotifications.ensureChannel(this)
+        startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            .putExtra(Settings.EXTRA_CHANNEL_ID, FixtureNotifications.PromptChannel))
+    }
+
+    private fun openAppSettings() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+
+    private fun refreshSetupStatus() {
+        setupStatus = NotificationSetupStatus(
+            canPost = NotificationManagerCompat.from(this).areNotificationsEnabled(),
+            canRead = packageName in NotificationManagerCompat.getEnabledListenerPackages(this),
+        )
     }
 
     private fun openFixtureSource(): String? {
@@ -124,9 +155,14 @@ private fun LedgerApp(
     onListenerSettings: () -> Unit,
     onAllowPrompts: () -> Unit,
     openFixtureSource: () -> String?,
+    setupStatus: NotificationSetupStatus,
+    onBannerSettings: () -> Unit,
+    onAppSettings: () -> Unit,
 ) {
     val ledger = model.ledger
-    var stack by rememberSaveable(stateSaver = ScreenStackSaver) { mutableStateOf(listOf(Screen.Dashboard)) }
+    var stack by rememberSaveable(stateSaver = ScreenStackSaver) {
+        mutableStateOf(if (model.needsSetup) listOf(Screen.Dashboard, Screen.Onboarding) else listOf(Screen.Dashboard))
+    }
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
     var focusedPendingId by rememberSaveable { mutableStateOf<Long?>(null) }
     val screen = stack.last()
@@ -137,7 +173,10 @@ private fun LedgerApp(
         if (next == Screen.Pending) focusedPendingId = null
         stack = stack + next
     }
-    fun back() { if (stack.size > 1) stack = stack.dropLast(1) }
+    fun back() {
+        if (screen == Screen.Onboarding && model.needsSetup) model.finishSetup()
+        if (stack.size > 1) stack = stack.dropLast(1)
+    }
     fun selectTab(tab: Screen) {
         stack = if (tab == Screen.Dashboard) listOf(tab) else listOf(Screen.Dashboard, tab)
     }
@@ -202,10 +241,14 @@ private fun LedgerApp(
                     back()
                     message("Đã lưu ngân sách.")
                 }
-                Screen.Pending -> PendingScreen(ledger.pending, ::back, focusedPendingId) { id, category ->
-                    model.classify(id, category)
-                    message("Đã phân loại vào ${category.title}.")
-                }
+                Screen.Pending -> PendingScreen(ledger.pending, ::back, focusedPendingId,
+                    onChoose = { id, category ->
+                        if (model.classify(id, category)) message("Đã phân loại vào ${category.title}.")
+                    },
+                    onAllocate = { id, group ->
+                        if (model.allocateIncome(id, group)) message("Đã cộng vào ${group.title}.")
+                    },
+                )
                 Screen.Daily -> DailyScreen(ledger, ::back, model::setPlan)
                 Screen.TransactionEditor -> TransactionEditorScreen(
                     ledger.entries.firstOrNull { it.id == editingId }, ledger.reviewDate, ::back,
@@ -218,10 +261,14 @@ private fun LedgerApp(
                 )
                 Screen.Onboarding -> OnboardingScreen(::back,
                     showFixture = BuildConfig.DEBUG,
+                    firstRun = model.needsSetup,
+                    status = setupStatus,
                     tpBankEnabled = model.tpBankEnabled,
                     onTpBankEnabled = model::updateTpBankTracking,
                     onListenerSettings = onListenerSettings,
                     onAllowPrompts = onAllowPrompts,
+                    onBannerSettings = onBannerSettings,
+                    onAppSettings = onAppSettings,
                     onTrySample = { openFixtureSource()?.let(::message) },
                     onManual = { openEditor() },
                 )

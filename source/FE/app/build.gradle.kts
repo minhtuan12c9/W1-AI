@@ -26,7 +26,7 @@ android {
         buildConfig = true
     }
 
-    sourceSets.named("debug") {
+    sourceSets.named("main") {
         java.srcDir(rootProject.file("../BE/src/main/kotlin"))
     }
 }

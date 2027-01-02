@@ -1,6 +1,7 @@
 package vn.so.chitieu.notifications
 
 import android.app.NotificationManager
+import android.app.NotificationChannel
 import android.content.ComponentName
 import android.content.Context
 import android.service.notification.NotificationListenerService
@@ -13,7 +14,13 @@ internal object FixtureNotifications {
     const val EntryId = "vn.so.chitieu.extra.FIXTURE_ENTRY_ID"
     const val PromptId = 1
     const val TpBankPackage = "com.tpb.mb.gprsandroid"
-    const val TpBankEnabledSince = "tpbank-enabled-since"
+    const val PromptChannel = "fixture-quick-category"
+
+    fun ensureChannel(context: Context) {
+        context.getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(PromptChannel, "Chọn nhanh danh mục", NotificationManager.IMPORTANCE_HIGH),
+        )
+    }
 
     fun reconnectListener(context: Context) {
         if (context.packageName !in NotificationManagerCompat.getEnabledListenerPackages(context)) return

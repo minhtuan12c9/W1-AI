@@ -32,8 +32,10 @@ fun DashboardScreen(
     Page(bottomPadding = 82.dp) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("SỔ CHI TIÊU", style = MaterialTheme.typography.labelLarge, color = Green)
-            Surface(shape = CircleShape, color = Sage) {
-                Text("Dữ liệu mẫu", Modifier.padding(horizontal = 11.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, color = Green)
+            if (ledger.showSampleData) {
+                Surface(shape = CircleShape, color = Sage) {
+                    Text("Dữ liệu mẫu", Modifier.padding(horizontal = 11.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, color = Green)
+                }
             }
         }
         PageTitle("Tổng quan", "Kỳ ngân sách ${ledger.periodLabel}")
@@ -45,7 +47,7 @@ fun DashboardScreen(
         }
         SectionTitle("Ngân sách theo nhóm", "Chi tiết", onBudget)
         SpendingGroup.entries.forEach { group ->
-            GroupBudgetCard(group, ledger.spent(group), ledger.budget.limit(group))
+            GroupBudgetCard(group, ledger.spent(group), ledger.fundedLimit(group), ledger.received(group))
         }
         Panel {
             ActionRow(Icons.Default.DateRange, "Theo dõi hằng ngày", "Xem dự kiến, thực chi và số còn lại", onDaily)
@@ -56,7 +58,9 @@ fun DashboardScreen(
             EmptyPanel("Chưa có giao dịch", "Bấm dấu cộng để thêm giao dịch đầu tiên.")
         } else {
             Panel {
-                recent.forEach { entry -> AmountLine(entry.title, money(entry.amount)) }
+                recent.forEach { entry ->
+                    AmountLine(entry.title, if (entry.kind == EntryKind.Income) signedMoney(entry.amount) else money(entry.amount))
+                }
             }
         }
     }
@@ -65,7 +69,7 @@ fun DashboardScreen(
 @Composable
 private fun BalanceCard(ledger: DemoLedger) {
     val recorded = ledger.inPeriodExpenses().sumOf { it.amount }
-    val allocated = ledger.budget.essentials + ledger.budget.personal
+    val allocated = SpendingGroup.entries.sumOf { ledger.fundedLimit(it) }
     val spent = SpendingGroup.entries.sumOf { ledger.spent(it) }
     val fraction = if (allocated > 0) (spent.toFloat() / allocated).coerceIn(0f, 1f) else 0f
     Box(

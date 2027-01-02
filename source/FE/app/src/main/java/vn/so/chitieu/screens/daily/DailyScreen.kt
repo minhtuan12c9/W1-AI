@@ -54,7 +54,9 @@ fun DailyScreen(ledger: DemoLedger, onBack: () -> Unit, onPlanChange: (LocalDate
                 Text(group.title, style = MaterialTheme.typography.titleMedium)
                 AmountLine("Dự kiến ngày", planned?.let(::money) ?: "Chưa có dự kiến")
                 AmountLine("Thực chi ngày", money(ledger.daySpent(date, group)))
-                AmountLine("Còn lại cuối ngày", money(budget.limit(group) - ledger.spent(group, date)))
+                val received = ledger.received(group, date)
+                if (received > 0L) AmountLine("Đã cộng trong kỳ đến ngày này", signedMoney(received), Green)
+                AmountLine("Còn lại cuối ngày", money(ledger.fundedLimit(group, date) - ledger.spent(group, date)))
                 val variance = ledger.dayVariance(date, group)
                 AmountLine("So với dự kiến", variance?.let(::signedMoney) ?: "—", if ((variance ?: 0) < 0) Copper else Green)
                 val spending = ledger.inPeriodExpenses().filter { it.date == date && it.category?.group == group }

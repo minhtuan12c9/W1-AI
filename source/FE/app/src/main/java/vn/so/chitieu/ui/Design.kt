@@ -154,7 +154,7 @@ fun AmountLine(label: String, value: String, color: Color = Ink) {
 }
 
 @Composable
-fun GroupBudgetCard(group: SpendingGroup, spent: Long, limit: Long) {
+fun GroupBudgetCard(group: SpendingGroup, spent: Long, limit: Long, received: Long = 0L) {
     val personal = group == SpendingGroup.Personal
     val accent = if (personal) Copper else Moss
     val percent = if (limit == 0L) { if (spent > 0L) 1f else 0f } else (spent.toFloat() / limit).coerceIn(0f, 1f)
@@ -170,6 +170,7 @@ fun GroupBudgetCard(group: SpendingGroup, spent: Long, limit: Long) {
             color = accent, trackColor = if (personal) Peach else Sage,
         )
         Text("Đã chi ${money(spent)} / ${money(limit)}", color = Muted)
+        if (received > 0L) AmountLine("Đã cộng vào nhóm", signedMoney(received), Green)
     }
 }
 

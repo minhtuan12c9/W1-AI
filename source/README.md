@@ -6,7 +6,7 @@ AI Personal Finance Assistant là dự án ứng dụng Android quản lý thu c
 
 Việc mở ứng dụng và nhập lại từng khoản thanh toán dễ khiến người dùng bỏ sót giao dịch. Ý tưởng của dự án là dùng thông báo ngân hàng đã được cho phép để điền sẵn thông tin giao dịch. Ứng dụng gợi ý danh mục, còn người dùng xác nhận hoặc sửa. Nhập tay vẫn là luồng chính cho tiền mặt, giao dịch thiếu thông báo và người dùng muốn ghi chép thủ công.
 
-**Trạng thái hiện tại.** Chủ dự án đã review bản FE. Bản debug đã nhận thông báo `25.000 đ` từ một ứng dụng phát mẫu riêng, cho chọn nhanh danh mục trên Android và hiển thị giao dịch đã lưu trong app. Xem [giao diện Android](FE/README.md) để cài hai APK và thử luồng. Kết nối ngân hàng thật, tổng kết theo giờ và lưu trữ đầy đủ là các phần tích hợp tiếp theo.
+**Trạng thái hiện tại.** App có hướng dẫn cấp quyền lần đầu và theo dõi biến động TPBank đã được người dùng bật. Khoản chi, gồm thanh toán QR, vào danh sách chờ chọn danh mục. Khoản thu có thể cộng vào một trong hai nhóm ngân sách. [BE trên thiết bị](BE/README.md) lưu giao dịch, cấu hình và tính ngân sách. [Ứng dụng phát mẫu](FE/fixture/README.md) dành cho thử nghiệm debug.
 
 - [Yêu cầu chức năng](requirements.md) ghi logic ngân sách từ bảng theo dõi cá nhân, luồng chọn nhanh danh mục và thông báo tổng kết hằng ngày.
 - [Lộ trình triển khai](roadmap.md) ghi thứ tự build, trạng thái từng giai đoạn, điều kiện nghiệm thu và cách lưu bằng chứng.

@@ -23,8 +23,8 @@ private enum class Filter(val label: String) {
 
     fun accepts(entry: Entry): Boolean = when (this) {
         All -> true
-        Essentials -> entry.category?.group == SpendingGroup.Essentials
-        Personal -> entry.category?.group == SpendingGroup.Personal
+        Essentials -> entry.group == SpendingGroup.Essentials
+        Personal -> entry.group == SpendingGroup.Personal
         Income -> entry.kind == EntryKind.Income
         Transfer -> entry.kind == EntryKind.Transfer
     }
@@ -36,7 +36,8 @@ fun TransactionsScreen(ledger: DemoLedger, onEdit: (Long) -> Unit, onPending: ()
     var query by rememberSaveable { mutableStateOf("") }
     val entries = ledger.entries.filter { entry ->
         !entry.pending && filter.accepts(entry) && (entry.title.contains(query.trim(), ignoreCase = true) ||
-            entry.category?.title?.contains(query.trim(), ignoreCase = true) == true)
+            entry.category?.title?.contains(query.trim(), ignoreCase = true) == true ||
+            entry.fundedGroup?.title?.contains(query.trim(), ignoreCase = true) == true)
     }.sortedWith(compareByDescending<Entry> { it.date }.thenByDescending { it.id }).groupBy { it.date }
 
     Page(bottomPadding = 82.dp) {
@@ -67,7 +68,7 @@ fun TransactionsScreen(ledger: DemoLedger, onEdit: (Long) -> Unit, onPending: ()
 
 @Composable
 private fun EntryRow(entry: Entry, onClick: () -> Unit) {
-    val personal = entry.category?.group == SpendingGroup.Personal
+    val personal = entry.group == SpendingGroup.Personal
     val amount = when (entry.kind) {
         EntryKind.Expense -> "−${money(entry.amount)}"
         EntryKind.Income -> "+${money(entry.amount)}"
@@ -80,7 +81,8 @@ private fun EntryRow(entry: Entry, onClick: () -> Unit) {
         RoundIcon(Icons.AutoMirrored.Filled.List, if (personal) Peach else Sage, if (personal) Copper else Green)
         Column(Modifier.weight(1f)) {
             Text(entry.title, style = MaterialTheme.typography.titleMedium)
-            entry.category?.let { if (it.title != entry.title) Text(it.title, color = Muted) }
+            val label = entry.fundedGroup?.title ?: entry.category?.title
+            if (label != null && label != entry.title) Text(label, color = Muted)
         }
         Text(amount, style = MaterialTheme.typography.labelLarge, color = if (entry.kind == EntryKind.Income) Green else Ink)
     }

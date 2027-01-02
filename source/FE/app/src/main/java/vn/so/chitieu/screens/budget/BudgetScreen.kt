@@ -31,7 +31,7 @@ fun BudgetScreen(ledger: DemoLedger, onEdit: () -> Unit, onDaily: () -> Unit) {
         }
         SectionTitle("Theo dõi hạn mức")
         SpendingGroup.entries.forEach { group ->
-            GroupBudgetCard(group, ledger.spent(group), budget.limit(group))
+            GroupBudgetCard(group, ledger.spent(group), ledger.fundedLimit(group), ledger.received(group))
         }
         Panel {
             ActionRow(Icons.Default.DateRange, "Theo dõi hằng ngày", "So sánh thực chi với dự kiến từng ngày", onDaily)
