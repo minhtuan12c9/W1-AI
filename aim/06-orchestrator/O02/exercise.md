@@ -10,4 +10,4 @@ Giả lập một worker timeout và một lỗi quyền; xác minh chỉ nhánh
 
 **Điểm tự kiểm.** Tách lỗi tạm thời/vĩnh viễn, giới hạn retry có backoff, không lặp tác dụng phụ, trả best-so-far khi hết ngân sách.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

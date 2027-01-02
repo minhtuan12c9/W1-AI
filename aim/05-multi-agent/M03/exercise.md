@@ -10,4 +10,4 @@ So hai đề xuất về hợp đồng xuất báo cáo, viết test phân biệ
 
 **Điểm tự kiểm.** Chỉ định một người tích hợp, dùng test hoặc căn cứ để xử lý và ghi lý do.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

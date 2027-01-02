@@ -10,4 +10,4 @@ Soạn brief riêng cho hai góc nhìn của một tính năng, dùng cùng mã 
 
 **Điểm tự kiểm.** Brief có mục tiêu, phạm vi, input, tool, output, điều kiện dừng. Kết quả có bằng chứng.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

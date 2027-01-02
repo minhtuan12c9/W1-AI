@@ -10,4 +10,4 @@ Dùng một bộ lỗi Android nhiều thành phần. Đo router đơn giản r�
 
 **Điểm tự kiểm.** Đã thử routing đơn giản, có trần số worker.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

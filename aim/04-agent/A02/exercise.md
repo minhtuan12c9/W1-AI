@@ -10,4 +10,4 @@ Giả lập một thay đổi nhiều file tài liệu, lưu sau một bước v
 
 **Điểm tự kiểm.** Kế hoạch và tiến độ lưu ra file, có thể phục hồi từ checkpoint.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

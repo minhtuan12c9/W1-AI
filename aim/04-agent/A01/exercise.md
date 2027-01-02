@@ -10,4 +10,4 @@ Dùng lỗi CI giả lập. Thử một lần có đủ bằng chứng để d�
 
 **Điểm tự kiểm.** Có trần lượt, token, thời gian và xử lý rõ từng stop reason.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

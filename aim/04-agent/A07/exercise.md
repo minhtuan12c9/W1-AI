@@ -10,4 +10,4 @@ Ví dụ giao việc đọc log giả lập để trả nguyên nhân kèm dòng
 
 **Điểm tự kiểm.** Mỗi agent có vai trò hẹp, ít tool, output rõ, chỉ chạy song song việc độc lập.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

@@ -10,4 +10,4 @@ Cấu hình cho tác vụ đọc log và chạy một bài test Android giả l�
 
 **Điểm tự kiểm.** Dùng bộ tool nhỏ nhất, mặc định chỉ đọc và tách lập kế hoạch khỏi thực thi rủi ro.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

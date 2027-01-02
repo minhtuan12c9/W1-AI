@@ -10,4 +10,4 @@ Phân ba phần test, tài liệu và review API của cùng một yêu cầu An
 
 **Điểm tự kiểm.** Có worktree hoặc branch riêng cho từng phiên, không chồng tệp sửa.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

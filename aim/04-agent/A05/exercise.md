@@ -10,4 +10,4 @@ Dùng một phiên phân tích dự án có nhiều log. So lượng token khi �
 
 **Điểm tự kiểm.** Nạp theo nhu cầu, bỏ kết quả tool cũ và lưu quyết định quan trọng trong file.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

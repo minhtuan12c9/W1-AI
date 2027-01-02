@@ -10,4 +10,4 @@ Tổng hợp các kết quả phân tích lỗi giả lập, chấm căn cứ v�
 
 **Điểm tự kiểm.** Chỉ dùng ý từ worker, số vòng chấm/sửa có trần.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

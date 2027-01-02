@@ -10,4 +10,4 @@ Chạy vài fixture thành công/thất bại cho A01, gắn mỗi lỗi với t
 
 **Điểm tự kiểm.** Mỗi run có trace ID, tool, token, độ trễ, lý do dừng. Lỗi quan sát được trở thành ca đánh giá.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

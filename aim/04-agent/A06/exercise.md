@@ -10,4 +10,4 @@ Dùng workspace giả lập để kiểm một thao tác xóa bị chặn hoặc
 
 **Điểm tự kiểm.** Luật bắt buộc nằm trong hook/quyền. Hành động không thể hoàn tác cần người duyệt.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)

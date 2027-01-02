@@ -10,4 +10,4 @@ Soạn bộ nhiệm vụ điều tra issue Android có ca kết quả đúng, ca
 
 **Điểm tự kiểm.** Có nhiệm vụ đại diện, cách chấm rõ và phân biệt pass@k với pass^k.
 
-Bài chưa triển khai. Khi hoàn thành, ghi cách làm và minh chứng thật vào `summary.md`. [Yêu cầu kỹ thuật](requirements.md)
+Đã có [bài làm và minh chứng kiểm thử](summary.md). [Yêu cầu kỹ thuật](requirements.md)
